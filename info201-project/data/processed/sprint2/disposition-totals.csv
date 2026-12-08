@@ -1,0 +1,9 @@
+exclusion_reason,n,dataset
+Not explicit consistent Seattle location,29,Shelters
+Not explicitly Emergency Shelter,317,Shelters
+Retained,50,Shelters
+Explicit duplicate status,10,Requests
+Missing or invalid five-digit ZIP,731,Requests
+Outside calendar year 2025,249293,Requests
+Retained,76027,Requests
+ZIP outside verified study scope,22,Requests

@@ -1,0 +1,397 @@
+source_row,Program Name,Agency,Project Type,Address,Subregion,zip,exclusion_reason
+1,The Beacon,Asian Counseling and Referral Services,Perm. Supportive Housing,"Seattle, WA 98144",Seattle Metro,98144,Not explicitly Emergency Shelter
+2,YMCA New Arcadia Shelter (Nexus),YMCA of Greater Seattle,Emergency Shelter,"932 Auburn Way S, Auburn, WA 98002",South King County,98002,Not explicit consistent Seattle location
+3,YMCA Severson Program - CoC (Nexus),YMCA of Greater Seattle,Transitional Housing,"Auburn, WA 98002",South King County,98002,Not explicitly Emergency Shelter
+4,Dorothy Day - HUD,Catholic Community Services - King County,Perm. Supportive Housing,"Seattle, WA 98121",Seattle Metro,98121,Not explicitly Emergency Shelter
+5,Michael's Place,Catholic Community Services - King County,Transitional Housing,"Seattle, WA 98122",Seattle Metro,98122,Not explicitly Emergency Shelter
+6,Cedar Park Apartments,Catholic Community Services - King County,Subsidized Housing,"Renton, WA 98056",South King County,98056,Not explicitly Emergency Shelter
+7,Katherine's House,Catholic Community Services - King County,Transitional Housing,"Kent, WA 98032",South King County,98032,Not explicitly Emergency Shelter
+8,Rita's House,Catholic Community Services - King County,Transitional Housing,"Auburn, WA 98092",South King County,98092,Not explicitly Emergency Shelter
+9,Angelines Enhanced Night Shelter,"YWCA of Seattle, King and Snohomish Counties - King County",Emergency Shelter,"Seattle, WA 98121",Seattle Metro,98121,Retained
+10,Rose of Lima at Bakhita Gardens,Catholic Community Services - King County,Perm. Supportive Housing,"Seattle, WA 98121",Seattle Metro,98121,Not explicitly Emergency Shelter
+11,Rose of Lima - HUD,Catholic Community Services - King County,Perm. Supportive Housing,"Seattle, WA 98121",Seattle Metro,98121,Not explicitly Emergency Shelter
+12,Noel at Bahkita,Catholic Community Services - King County,Perm. Supportive Housing,"Seattle, WA 98121",Seattle Metro,98121,Not explicitly Emergency Shelter
+13,Ozanam,Catholic Community Services - King County,Perm. Supportive Housing,"Seattle, WA 98104",Seattle Metro,98104,Not explicitly Emergency Shelter
+14,Palo Studios,Catholic Community Services - King County,Subsidized Housing,"Seattle, WA 98101",Seattle Metro,98101,Not explicitly Emergency Shelter
+15,Parke Studios,Catholic Community Services - King County,Perm. Supportive Housing,"Seattle, WA 98101",Seattle Metro,98101,Not explicitly Emergency Shelter
+16,Santa Teresita del Nino Jesus,Catholic Community Services - King County,Subsidized Housing,"Seattle, WA 98106",Seattle Metro,98106,Not explicitly Emergency Shelter
+17,Sacred Heart Shelter,Catholic Community Services - King County,Emergency Shelter,"739 3rd Ave S, Kent, WA 98032",South King County,98032,Not explicit consistent Seattle location
+18,St. Martin's on Westlake,Catholic Community Services - King County,Perm. Supportive Housing,"Seattle, WA 98121",Seattle Metro,98121,Not explicitly Emergency Shelter
+19,Home at Last,YMCA of Greater Seattle,Perm. Supportive Housing,"Seattle, WA 98144",Seattle Metro,98144,Not explicitly Emergency Shelter
+20,Jan & Peters Place Shelter,Compass Housing Alliance - King County,Emergency Shelter,"901 Rainier Ave S, Seattle, WA 98144",Seattle Metro,98144,Retained
+21,Brettler Place,Solid Ground,Subsidized Housing,"Seattle, WA 98115",Seattle Metro,98115,Not explicitly Emergency Shelter
+22,Wintonia,Catholic Community Services - King County,Perm. Supportive Housing,"Seattle, WA 98101",Seattle Metro,98101,Not explicitly Emergency Shelter
+23,SHARE Consolidated Shelters,SHARE/WHEEL,Emergency Shelter,"1902 2nd Ave, Seattle, WA 98101",Seattle Metro,98101,Retained
+24,Solid Ground Family Shelter,Solid Ground,Emergency Shelter,"1501 N 45th St Floor 2, Seattle, WA 98103",Seattle Metro,98103,Retained
+25,DESC Scattered Sites Leasing,Downtown Emergency Service Center,Perm. Supportive Housing,"Seattle, WA 98104",Seattle Metro,98104,Not explicitly Emergency Shelter
+26,Lyon Building,Downtown Emergency Service Center,Perm. Supportive Housing,"Seattle, WA 98104",Seattle Metro,98104,Not explicitly Emergency Shelter
+27,Valley Cities Landing,Valley Cities Counseling and Consultation,Perm. Supportive Housing,"Auburn, WA 98002",South King County,98002,Not explicitly Emergency Shelter
+28,City Park,St. Stephen Housing Association,Transitional Housing,"Auburn, WA 98002",South King County,98002,Not explicitly Emergency Shelter
+29,Pacific Court,Sound Mental Health,Perm. Supportive Housing,"Seattle, WA 98168",South King County,98168,Not explicitly Emergency Shelter
+30,Nyer Urness,Compass Housing Alliance - King County,Perm. Supportive Housing,"Seattle, WA 98107",Seattle Metro,98107,Not explicitly Emergency Shelter
+31,Blaine Center,Compass Housing Alliance - King County,Emergency Shelter,"150 Denny Wy, Seattle, WA 98109",Seattle Metro,98109,Retained
+32,RRH Family CCS,Catholic Community Services - King County,Rapid Re-Housing,"Seattle, WA 98144",Seattle Metro,98144,Not explicitly Emergency Shelter
+33,Nike Manor,St. Stephen Housing Association,Transitional Housing,"Kent, WA 98032",South King County,98032,Not explicitly Emergency Shelter
+34,1811 Eastlake,Downtown Emergency Service Center,Perm. Supportive Housing,"Seattle, WA 98122",Seattle Metro,98122,Not explicitly Emergency Shelter
+35,Kerner Scott Safe Haven,Downtown Emergency Service Center,Safe Haven,"Seattle, WA 98109",Seattle Metro,98109,Not explicitly Emergency Shelter
+36,Kerner Scott Women's Shelter,Downtown Emergency Service Center,Emergency Shelter,"510 Minor Ave N, Seattle, WA 98109",Seattle Metro,98109,Retained
+37,New Ground Bothell,Friends of Youth,Transitional Housing,"Bothell, WA 98011",North King County,98011,Not explicitly Emergency Shelter
+38,New Ground Sandpoint,Friends of Youth,Transitional Housing,"Seattle, WA 98115",Seattle Metro,98115,Not explicitly Emergency Shelter
+39,Compass Hygiene Center,Compass Housing Alliance - King County,Day Center,"210 Alaskan Way S, Seattle, WA 98104",Seattle Metro,98104,Not explicitly Emergency Shelter
+40,Aurora House,Downtown Emergency Service Center,Perm. Supportive Housing,"Seattle, WA 98133",Seattle Metro,98133,Not explicitly Emergency Shelter
+41,VASH - Renton Regional Veterans Program,Compass Housing Alliance - King County,Perm. Supportive Housing,"Renton, WA 98057",South King County,98057,Not explicitly Emergency Shelter
+42,Cottage Grove,Downtown Emergency Service Center,Perm. Supportive Housing,"Seattle, WA 98106",Seattle Metro,98106,Not explicitly Emergency Shelter
+43,Evans House,Downtown Emergency Service Center,Perm. Supportive Housing,"Seattle, WA 98122",Seattle Metro,98122,Not explicitly Emergency Shelter
+44,Kerner Scott Clean and Sober Housing,Downtown Emergency Service Center,Perm. Supportive Housing,"Seattle, WA 98109",Seattle Metro,98109,Not explicitly Emergency Shelter
+45,Morrison Hotel,Downtown Emergency Service Center,Perm. Supportive Housing,"Seattle, WA 98104",Seattle Metro,98104,Not explicitly Emergency Shelter
+46,The Willows Youth Center,Friends of Youth,Emergency Shelter,"12735 Willows Rd NE, Kirkland, WA 98034",East King County,98034,Not explicit consistent Seattle location
+47,Canaday House,Downtown Emergency Service Center,Perm. Supportive Housing,"Seattle, WA 98109",Seattle Metro,98109,Not explicitly Emergency Shelter
+48,SSVF - CPC - Rapid Re-Housing,Sound Mental Health,Rapid Re-Housing,"Seattle, WA 98122",Seattle Metro,98122,Not explicitly Emergency Shelter
+49,Rainier House,Downtown Emergency Service Center,Perm. Supportive Housing,"Seattle, WA 98118",Seattle Metro,98118,Not explicitly Emergency Shelter
+50,Union Hotel,Downtown Emergency Service Center,Perm. Supportive Housing,"Seattle, WA 98104",Seattle Metro,98104,Not explicitly Emergency Shelter
+51,Sophia's Place,The Sophia Way,Emergency Shelter,"3032 Bellevue Way NE, Bellevue, WA 98004",East King County,98004,Not explicit consistent Seattle location
+52,REACH Housing First Rental Assistance,Evergreen Treatment Services,Perm. Supportive Housing,"Seattle, WA 98121",Seattle Metro,98121,Not explicitly Emergency Shelter
+53,Rotating Shelter,Porchlight,Emergency Shelter,"13668 SE Eastgate Way, Bellevue, WA 98005",East King County,98005,Not explicit consistent Seattle location
+54,Porchlight Permanent Housing,Porchlight,Perm. Supportive Housing,"Bellevue, WA 98005",East King County,98005,Not explicitly Emergency Shelter
+55,FoY - Supportive Housing,Friends of Youth,Subsidized Housing,"13116 NE 132nd St, Kirkland, WA 98034",East King County,98034,Not explicitly Emergency Shelter
+56,Duvall Place,Hopelink,Subsidized Housing,"Carnation, WA 98014",Snoqualmie Valley,98014,Not explicitly Emergency Shelter
+57,Avondale Park,Hopelink,Transitional Housing,"Redmond, WA 98052",East King County,98052,Not explicitly Emergency Shelter
+58,Heritage Park,Hopelink,Subsidized Housing,"Bothell, WA 98011",North King County,98011,Not explicitly Emergency Shelter
+59,Kenmore Shelter,Hopelink,Emergency Shelter,"18015 63rd Ave NE, Kenmore, WA 98028",North King County,98028,Not explicit consistent Seattle location
+60,King County Scattered Sites PSH,Plymouth Housing Group,Perm. Supportive Housing,"Seattle, WA 98121",Seattle Metro,98121,Not explicitly Emergency Shelter
+61,Plymouth on Stewart,Plymouth Housing Group,Perm. Supportive Housing,"Seattle, WA 98101",Seattle Metro,98101,Not explicitly Emergency Shelter
+62,ROOTS Young Adult Shelter,ROOTS,Emergency Shelter,"4541 19th Ave NE, Seattle, WA 98105",Seattle Metro,98105,Retained
+63,RRH Supportive Services for Veteran Families CCS,Catholic Community Services - King County,Rapid Re-Housing,"Seattle, WA 98144",Seattle Metro,98144,Not explicitly Emergency Shelter
+64,Hospitality House Shelter,Hospitality House - King County,Emergency Shelter,"1419 SW 150th St, Burien, WA 98166",South King County,98166,Not explicit consistent Seattle location
+65,PG Kenney Place,Solid Ground,Subsidized Housing,"Seattle, WA 98115",Seattle Metro,98115,Not explicitly Emergency Shelter
+66,South KC Housing First,Sound Mental Health,Perm. Supportive Housing,"Seattle, WA 98122",Seattle Metro,98122,Not explicitly Emergency Shelter
+67,Ferdinand-Shelton Houses,El Centro de la Raza,Transitional Housing,"Seattle, WA 98144",Seattle Metro,98144,Not explicitly Emergency Shelter
+68,Scargo - Mod-Rehab,Plymouth Housing Group,Perm. Supportive Housing,"Seattle, WA 98121",Seattle Metro,98121,Not explicitly Emergency Shelter
+69,Humphrey Services Grant,Plymouth Housing Group,Perm. Supportive Housing,"Seattle, WA 98121",Seattle Metro,98121,Not explicitly Emergency Shelter
+70,Avondale Park Shelter,Hopelink,Emergency Shelter,"18435 NE 98th Way, Redmond, WA 98052",East King County,98052,Not explicit consistent Seattle location
+71,VTP Hospital to Housing,The Salvation Army - King County,Transitional Housing,"Seattle, WA 98134",Seattle Metro,98134,Not explicitly Emergency Shelter
+72,William Booth Center,The Salvation Army - King County,Transitional Housing,"Seattle, WA 98134",Seattle Metro,98134,Not explicitly Emergency Shelter
+73,Velocity Housing Stability,Imagine Housing,Subsidized Housing,"Kirkland, WA 98033",East King County,98033,Not explicitly Emergency Shelter
+74,Avalon Place,Transitional Resources,Perm. Supportive Housing,"Seattle, WA 98126",Seattle Metro,98126,Not explicitly Emergency Shelter
+75,Harder House,Urban League of Seattle,Transitional Housing,"Seattle, WA 98103",Seattle Metro,98103,Not explicitly Emergency Shelter
+76,Homeless Services Enhancement,Valley Cities Counseling and Consultation,Perm. Supportive Housing,"Auburn, WA 98002",South King County,98002,Not explicitly Emergency Shelter
+77,Independent Youth Housing Program,YMCA of Greater Seattle,Rapid Re-Housing,"Seattle, WA 98104",Seattle Metro,98104,Not explicitly Emergency Shelter
+78,YWCA – WRAP RRH for Singles,"YWCA of Seattle, King and Snohomish Counties - King County",Rapid Re-Housing,"Seattle, WA 98101",Seattle Metro,98101,Not explicitly Emergency Shelter
+79,Pathways to Stability Shelter,"YWCA of Seattle, King and Snohomish Counties - King County",Emergency Shelter,"3800 S Myrtle St, Seattle, WA 98118",Seattle Metro,98118,Retained
+80,Passage Point Permanent,"YWCA of Seattle, King and Snohomish Counties - King County",Subsidized Housing,"Maple Valley, WA 98038",South King County,98038,Not explicitly Emergency Shelter
+81,YWCA - SSVF - RRH,"YWCA of Seattle, King and Snohomish Counties - King County",Rapid Re-Housing,"Seattle, WA 98101",Seattle Metro,98101,Not explicitly Emergency Shelter
+82,YWCA Auburn Emergency,"YWCA of Seattle, King and Snohomish Counties - King County",Emergency Shelter,"Auburn, WA 98002",South King County,98002,Not explicit consistent Seattle location
+83,The Glen Hotel,Low Income Housing Institute,Subsidized Housing,"Seattle, WA 98101",Seattle Metro,98101,Not explicitly Emergency Shelter
+84,Meadowbrook View Apartments,Low Income Housing Institute,Transitional Housing,"Seattle, WA 98125",Seattle Metro,98125,Not explicitly Emergency Shelter
+85,Arion Court,Low Income Housing Institute,Subsidized Housing,"Seattle, WA 98101",Seattle Metro,98101,Not explicitly Emergency Shelter
+86,WHEEL Women's Shelter at Trinity,SHARE/WHEEL,Emergency Shelter,"609 8th Ave, Seattle, WA 98104",Seattle Metro,98104,Retained
+87,Jefferson and 4th Shelter,The Salvation Army - King County,Emergency Shelter,"420 4th Ave, Seattle, WA 98104",Seattle Metro,98104,Retained
+88,Single Adults RRH CCS,Catholic Community Services - King County,Rapid Re-Housing,"Seattle, WA 98144",Seattle Metro,98144,Not explicitly Emergency Shelter
+89,Imani Village,First Place School,Subsidized Housing,"Seattle, WA 98122",Seattle Metro,98122,Not explicitly Emergency Shelter
+90,Interbay Village,Low Income Housing Institute,Tiny House Village,"1601 15th Ave W, Seattle, WA 98119",Seattle Metro,98119,Not explicitly Emergency Shelter
+91,YWCA Renton Emergency,"YWCA of Seattle, King and Snohomish Counties - King County",Emergency Shelter,"1010 S 2nd St, Renton, WA 98057",South King County,98057,Not explicit consistent Seattle location
+92,Broadway House,Low Income Housing Institute,Perm. Supportive Housing,"Seattle, WA 98102",Seattle Metro,98102,Not explicitly Emergency Shelter
+93,Denny Park Apartments - TH,Low Income Housing Institute,Transitional Housing,"Seattle, WA 98109",Seattle Metro,98109,Not explicitly Emergency Shelter
+94,SIS Late Night Shelter,"YWCA of Seattle, King and Snohomish Counties - King County",Emergency Shelter,"2024 3rd Ave, Seattle, WA 98121",Seattle Metro,98121,Retained
+95,Greenwood House,Low Income Housing Institute,Subsidized Housing,"Seattle, WA 98117",Seattle Metro,98117,Not explicitly Emergency Shelter
+96,East Cherry Emergency,"YWCA of Seattle, King and Snohomish Counties - King County",Emergency Shelter,"2805 E Cherry St, Seattle, WA 98122",Seattle Metro,98122,Retained
+97,Martin Court,Low Income Housing Institute,Transitional Housing,"Seattle, WA 98108",Seattle Metro,98108,Not explicitly Emergency Shelter
+98,Urban Rest Stop Downtown,Low Income Housing Institute,Day Center,"1924 9th Ave, Seattle, WA 98101",Seattle Metro,98101,Not explicitly Emergency Shelter
+99,Nike Shelter,Multi-Service Center,Emergency Shelter,"23948 35th Pl S, Kent, WA 98032",South King County,98032,Not explicit consistent Seattle location
+100,MSC Titusville Station,Multi-Service Center,Subsidized Housing,"Kent, WA 98032",South King County,98032,Not explicitly Emergency Shelter
+101,Muslim Housing City Transitional,Muslim Housing Services,Transitional Housing,"Seattle, WA 98118",Seattle Metro,98118,Not explicitly Emergency Shelter
+102,Muslim Housing Rent Assistance Case Management,Muslim Housing Services,Perm. Supportive Housing,"Seattle, WA 98118",Seattle Metro,98118,Not explicitly Emergency Shelter
+103,Independence Bridge,NAVOS,Subsidized Housing,"Burien, WA 98166",South King County,98166,Not explicitly Emergency Shelter
+104,Neighborhood House - Rapid ReHousing - Families,Neighborhood House,Rapid Re-Housing,"Seattle, WA 98144",Seattle Metro,98144,Not explicitly Emergency Shelter
+105,Plymouth Place,Plymouth Housing Group,Perm. Supportive Housing,"Seattle, WA 98121",Seattle Metro,98121,Not explicitly Emergency Shelter
+106,Shelter Plus Care,Plymouth Housing Group,Perm. Supportive Housing,"Seattle, WA 98121",Seattle Metro,98121,Not explicitly Emergency Shelter
+107,Simons,Plymouth Housing Group,Perm. Supportive Housing,"Seattle, WA 98121",Seattle Metro,98121,Not explicitly Emergency Shelter
+108,First Place Family Stabilization Housing Program,First Place School,Transitional Housing,"Seattle, WA 98122",Seattle Metro,98122,Not explicitly Emergency Shelter
+109,Williams Apartments,Plymouth Housing Group,Perm. Supportive Housing,"Seattle, WA 98109",Seattle Metro,98109,Not explicitly Emergency Shelter
+110,Refugee and Immigrant Rapid Re-Housing,Refugee Women's Alliance,Rapid Re-Housing,"Seattle, WA 98108",Seattle Metro,98108,Not explicitly Emergency Shelter
+111,Emergency Response Shelter,Renton Ecumenical Association of Churches,Emergency Shelter,"Renton, WA 98056",South King County,98056,Not explicit consistent Seattle location
+112,Nhon's Place,First Place School,Subsidized Housing,"Seattle, WA 98118",Seattle Metro,98118,Not explicitly Emergency Shelter
+113,Patrick Place,Catholic Community Services - King County,Perm. Supportive Housing,"Seattle, WA 98103",Seattle Metro,98103,Not explicitly Emergency Shelter
+114,Hopelink Place,Hopelink,Subsidized Housing,"Bellevue, WA 98004",East King County,98004,Not explicitly Emergency Shelter
+115,Sophias Home,The Sophia Way,Perm. Supportive Housing,"Bellevue, WA 98004",East King County,98004,Not explicitly Emergency Shelter
+116,Families First,Valley Cities Counseling and Consultation,Perm. Supportive Housing,"Kent, WA 98032",South King County,98032,Not explicitly Emergency Shelter
+117,ISIS/Ravenna,YouthCare,Transitional Housing,"Seattle, WA 98105",Seattle Metro,98105,Not explicitly Emergency Shelter
+118,Angelines Hygiene Day Center,"YWCA of Seattle, King and Snohomish Counties - King County",Day Center,"2024 3rd Ave, Seattle, WA 98121",Seattle Metro,98121,Not explicitly Emergency Shelter
+119,RRH Housing Stability Program,"YWCA of Seattle, King and Snohomish Counties - King County",Rapid Re-Housing,"1118 5th Ave, Seattle, WA 98101",Seattle Metro,98101,Not explicitly Emergency Shelter
+120,Interbay Supportive Housing,Downtown Emergency Service Center,Perm. Supportive Housing,"Seattle, WA 98119",Seattle Metro,98119,Not explicitly Emergency Shelter
+121,Journey Home RRH,Solid Ground,Rapid Re-Housing,"Seattle, WA 98103",Seattle Metro,98103,Not explicitly Emergency Shelter
+122,Wellspring RRH - Seattle RRH CoC,Wellspring Family Services,Rapid Re-Housing,"Seattle, WA 98144",Seattle Metro,98144,Not explicitly Emergency Shelter
+123,Pathways First,Valley Cities Counseling and Consultation,Perm. Supportive Housing,"Auburn, WA 98002",South King County,98002,Not explicitly Emergency Shelter
+124,Lewiston Permanent Supportive Housing,Plymouth Housing Group,Perm. Supportive Housing,"Seattle, WA 98121",Seattle Metro,98121,Not explicitly Emergency Shelter
+125,Hygiene Day Center,Immanuel Community Services,Day Center,"1215 Thomas St, Seattle, WA 98109",Seattle Metro,98109,Not explicitly Emergency Shelter
+126,Community Drop-In Center,Seattle Indian Center,Day Center,"624 S Dearborn St, Seattle, WA 98104",Seattle Metro,98104,Not explicitly Emergency Shelter
+127,The Adolescent Shelter,YouthCare,Emergency Shelter,"Seattle, WA 98101",Seattle Metro,98101,Retained
+128,Recovery Program,Immanuel Community Services,Emergency Shelter,"2313 3rd Ave, Seattle, WA 98121",Seattle Metro,98121,Retained
+129,Phoenix Rising,Valley Cities Counseling and Consultation,Perm. Supportive Housing,"Auburn, WA 98002",South King County,98002,Not explicitly Emergency Shelter
+130,Federal Way Veterans Housing,Multi-Service Center,Perm. Supportive Housing,"Federal Way, WA 98003",South King County,98003,Not explicitly Emergency Shelter
+131,Ronald Commons,Compass Housing Alliance - King County,Perm. Supportive Housing,"Shoreline, WA 98133",North King County,98133,Not explicitly Emergency Shelter
+132,Sand Point Families,Solid Ground,Perm. Supportive Housing,"Seattle, WA 98115",Seattle Metro,98115,Not explicitly Emergency Shelter
+133,Urban Rest Stop - Ballard,Low Income Housing Institute,Day Center,"2014 NW 57th St, Seattle, WA 98107",Seattle Metro,98107,Not explicitly Emergency Shelter
+134,Family Village Redmond,"YWCA of Seattle, King and Snohomish Counties - King County",Perm. Supportive Housing,"Redmond, WA 98052",East King County,98052,Not explicitly Emergency Shelter
+135,Cedar Street,New Horizons Ministries,Emergency Shelter,"2709 3rd Ave, Seattle, WA 98121",Seattle Metro,98121,Retained
+136,William Booth Shelter - HSD City of Seattle,The Salvation Army - King County,Emergency Shelter,"811 Maynard Ave S, Seattle, WA 98134",Seattle Metro,98134,Retained
+137,Sea/King RRH for YA - YMCA,YMCA of Greater Seattle,Rapid Re-Housing,"Seattle, WA 98104",Seattle Metro,98104,Not explicitly Emergency Shelter
+138,Sea/King RRH for YA - FOY,Friends of Youth,Rapid Re-Housing,"Kirkland, WA 98034",East King County,98034,Not explicitly Emergency Shelter
+139,Seattle Regional Access Point,Catholic Community Services - King County,Coordinated Entry Access Point,"100 23rd Ave S, Seattle, WA 98144",Seattle Metro,98144,Not explicitly Emergency Shelter
+140,East Regional Access Point,Catholic Community Services - King County,Coordinated Entry Access Point,"7525 132nd Ave NE, Kirkland, WA 98033",East King County,98033,Not explicitly Emergency Shelter
+141,South Regional Access Point - Federal Way,Multi-Service Center,Coordinated Entry Access Point,"1200 South 336th St, Federal Way, WA 98003",South King County,98003,Not explicitly Emergency Shelter
+142,North Regional Access Point,Solid Ground,Coordinated Entry Access Point,"1501 N 45th St Floor 2, Seattle, WA 98103",Seattle Metro,98103,Not explicitly Emergency Shelter
+143,South Regional Access Point - Renton,"YWCA of Seattle, King and Snohomish Counties - King County",Coordinated Entry Access Point,"1010 S 2nd St, Renton, WA 98057",South King County,98057,Not explicitly Emergency Shelter
+144,IDHA Housing Stability and Homeless Prevention,Interim CDA,Rapid Re-Housing,"Seattle, WA 98104",Seattle Metro,98104,Not explicitly Emergency Shelter
+145,Youth Haven Shelter,Friends of Youth,Emergency Shelter,"Kirkland, WA 98034",East King County,98034,Not explicit consistent Seattle location
+146,Opportunity Place and Seneca,"YWCA of Seattle, King and Snohomish Counties - King County",Perm. Supportive Housing,"Seattle, WA 98121",Seattle Metro,98121,Not explicitly Emergency Shelter
+147,Neighborhood House Rapid Re-Housing,Neighborhood House,Rapid Re-Housing,"Seattle, WA 98144",Seattle Metro,98144,Not explicitly Emergency Shelter
+148,Sound Family Voucher Program,Muslim Housing Services,Subsidized Housing,"Seattle, WA 98118",Seattle Metro,98118,Not explicitly Emergency Shelter
+149,Dorothy Day SHA,Catholic Community Services - King County,Perm. Supportive Housing,"Seattle, WA 98121",Seattle Metro,98121,Not explicitly Emergency Shelter
+150,Orion Shelter,YouthCare,Emergency Shelter,"1828 Yale Ave, Seattle, WA 98101",Seattle Metro,98101,Retained
+151,Ronald Commons - Veterans,Compass Housing Alliance - King County,Perm. Supportive Housing,"Shoreline, WA 98133",North King County,98133,Not explicitly Emergency Shelter
+152,Georgetown Village,Low Income Housing Institute,Tiny House Village,"1020 S Myrtle St, Seattle, WA 98108",Seattle Metro,98108,Not explicitly Emergency Shelter
+153,Camp Second Chance at Myers Way,Low Income Housing Institute,Tiny House Village,"9701 Myers Way S, Seattle, WA 98108",Seattle Metro,98108,Not explicitly Emergency Shelter
+154,Plymouth on First Hill,Plymouth Housing Group,Perm. Supportive Housing,"Seattle, WA 98104",Seattle Metro,98104,Not explicitly Emergency Shelter
+155,Center for Young Adults and Arcadia Day Services Homeless Services,YMCA of Greater Seattle,Day Center,"932 Auburn Way S, Auburn, WA 98002",South King County,98002,Not explicitly Emergency Shelter
+156,RRH for Single Adults - King County,Catholic Community Services - King County,Rapid Re-Housing,"Seattle, WA 98144",Seattle Metro,98144,Not explicitly Emergency Shelter
+157,Mary's Place Regrade,Mary's Place,Emergency Shelter,"720 Blanchard St, Seattle, WA 98121",Seattle Metro,98121,Retained
+158,New Bethlehem Day Center,Catholic Community Services - King County,Day Center,"8045 120th Ave NE suite 100, Kirkland, WA 98033",East King County,98033,Not explicitly Emergency Shelter
+159,Cascade Women's Program,Compass Housing Alliance - King County,Perm. Supportive Housing,"Seattle, WA 98109",Seattle Metro,98109,Not explicitly Emergency Shelter
+160,2120 Rapid Rehousing,Refugee Women's Alliance,Rapid Re-Housing,"Seattle, WA 98108",Seattle Metro,98108,Not explicitly Emergency Shelter
+161,Sophia's Place Day Center,The Sophia Way,Day Center,"3032 Bellevue Way NE, Bellevue, WA 98004",East King County,98004,Not explicitly Emergency Shelter
+162,Athene Apartments Housing Stability,Imagine Housing,Subsidized Housing,"Kirkland, WA 98034",East King County,98034,Not explicitly Emergency Shelter
+163,Drop In Services,New Horizons Ministries,Day Center,"Seattle, WA 98121",Seattle Metro,98121,Not explicitly Emergency Shelter
+164,The Estelle,Downtown Emergency Service Center,Perm. Supportive Housing,Seattle 98144,Seattle Metro,NA,Not explicitly Emergency Shelter
+165,SIHB - Rapid Rehousing,Seattle Indian Health Board,Rapid Re-Housing,"Seattle, WA 98144",Seattle Metro,98144,Not explicitly Emergency Shelter
+166,YMCA YAIT and Shared Homes,YMCA of Greater Seattle,Transitional Housing,"Seattle, WA 98144",Seattle Metro,98144,Not explicitly Emergency Shelter
+167,Chief Seattle Club - Day Center,Chief Seattle Club,Day Center,"410 2nd Ave Ext S, Seattle, WA 98104",Seattle Metro,98104,Not explicitly Emergency Shelter
+168,Orion Enhanced Day Center,YouthCare,Day Center,"1828 Yale Ave, Seattle, WA 98101",Seattle Metro,98101,Not explicitly Emergency Shelter
+169,Bread of Life Shelter,Bread of Life Mission,Emergency Shelter,"97 South Main St, Seattle, WA 98104",Seattle Metro,98104,Retained
+170,VASH - Compass on Dexter,Compass Housing Alliance - King County,Perm. Supportive Housing,"Seattle, WA 98109",Seattle Metro,98109,Not explicitly Emergency Shelter
+171,VASH - Velocity,Imagine Housing,Perm. Supportive Housing,"Kirkland, WA 98033",East King County,98033,Not explicitly Emergency Shelter
+172,Jubilee Womens Center,Jubilee Women's Center,Transitional Housing,"Seattle, WA 98112",Seattle Metro,98112,Not explicitly Emergency Shelter
+173,VASH - Carriage House,VA Puget Sound Healthcare,Perm. Supportive Housing,"SeaTac, WA 98188",South King County,98188,Not explicitly Emergency Shelter
+174,VASH - Cove East,VA Puget Sound Healthcare,Perm. Supportive Housing,"Federal Way, WA 98003",South King County,98003,Not explicitly Emergency Shelter
+175,VASH - Francis Village,Imagine Housing,Perm. Supportive Housing,"Kirkland, WA 98034",East King County,98034,Not explicitly Emergency Shelter
+176,VASH - Houser Terrace,VA Puget Sound Healthcare,Perm. Supportive Housing,"Renton, WA 98056",South King County,98056,Not explicitly Emergency Shelter
+177,VASH - KCHA Woodland North,VA Puget Sound Healthcare,Perm. Supportive Housing,"Lake Forest Park, WA 98155",North King County,98155,Not explicitly Emergency Shelter
+178,VASH - Timberwood,VA Puget Sound Healthcare,Perm. Supportive Housing,"Bellevue, WA 98007",East King County,98007,Not explicitly Emergency Shelter
+179,VASH - Villages at South Station,VA Puget Sound Healthcare,Perm. Supportive Housing,"Tukwila, WA 98188",South King County,98188,Not explicitly Emergency Shelter
+180,VASH - Kirkland Avenue Townhomes,VA Puget Sound Healthcare,Perm. Supportive Housing,"Renton, WA 98056",South King County,98056,Not explicitly Emergency Shelter
+181,VASH - August Wilson Apartments,Low Income Housing Institute,Perm. Supportive Housing,"Bellevue, WA 98004",East King County,98004,Not explicitly Emergency Shelter
+182,Hope Place,Union Gospel Mission,Emergency Shelter,"3802 S Othello St, Seattle, WA 98118",Seattle Metro,98118,Retained
+183,Renovo,Union Gospel Mission,Transitional Housing,"Seattle, WA 98118",Seattle Metro,98118,Not explicitly Emergency Shelter
+184,Riverton Place,Union Gospel Mission,Transitional Housing,"Seattle, WA 98168",South King County,98168,Not explicitly Emergency Shelter
+185,YMCA SKYS - South King County Youth Shelter,YMCA of Greater Seattle,Emergency Shelter,"Auburn, WA 98002",South King County,98002,Not explicit consistent Seattle location
+186,Chief Seattle Club - Rapid Rehousing Single Adults,Chief Seattle Club,Rapid Re-Housing,"Seattle, WA 98104",Seattle Metro,98104,Not explicitly Emergency Shelter
+187,Porchlight Day Center,Porchlight,Day Center,"13668 SE Eastgate Way, Bellevue, WA 98005",East King County,98005,Not explicitly Emergency Shelter
+188,Whittier Heights Village,Low Income Housing Institute,Tiny House Village,"8030 15th Ave NW, Seattle, WA 98117",Seattle Metro,98117,Not explicitly Emergency Shelter
+189,Bridge Rapid Re-Housing UIAT,United Indians of All Tribes Foundation,Rapid Re-Housing,"Seattle, WA 98117",Seattle Metro,98117,Not explicitly Emergency Shelter
+190,Bridge Crisis Housing UIAT,United Indians of All Tribes Foundation,Transitional Housing,"Seattle, WA 98117",Seattle Metro,98117,Not explicitly Emergency Shelter
+191,Navigation & Diversion YMCA,YMCA of Greater Seattle,Other,"Seattle, WA 98104",Seattle Metro,98104,Not explicitly Emergency Shelter
+192,True Hope Tiny House Village,Low Income Housing Institute,Tiny House Village,"1714 E Yesler Wy, Seattle, WA 98122",Seattle Metro,98122,Not explicitly Emergency Shelter
+193,Federal Way Day Center,Catholic Community Services - King County,Day Center,"33505 13th Pl S, Federal Way, WA 98003",South King County,98003,Not explicitly Emergency Shelter
+194,Pathways TLP,YouthCare,Transitional Housing,"Seattle, WA 98105",Seattle Metro,98105,Not explicitly Emergency Shelter
+195,Bailey-Boushay House Shelter,Virginia Mason Medical Center,Emergency Shelter,"2720 E Madison St, Seattle, WA 98112",Seattle Metro,98112,Retained
+196,KentHope Womens Shelter,Union Gospel Mission,Emergency Shelter,"3802 S Othello St, Seattle, WA 98118",Seattle Metro,98118,Retained
+197,God's Li'l Acre Day Center,Lake City Partners Ending Homelessness,Day Center,"12521 33rd Ave NE, Seattle, WA 98125",Seattle Metro,98125,Not explicitly Emergency Shelter
+198,Sunset Court,Catholic Community Services - King County,Subsidized Housing,"Renton, WA 98056",South King County,98056,Not explicitly Emergency Shelter
+199,Men's Recovery Program (Men's Shelter),Union Gospel Mission,Emergency Shelter,"3020 S 128th St, Seattle, WA 98168",South King County,98168,Not explicit consistent Seattle location
+200,Clement Place,Downtown Emergency Service Center,Perm. Supportive Housing,"Seattle, WA 98103",Seattle Metro,98103,Not explicitly Emergency Shelter
+201,Shoreline Veteran's Center,Compass Housing Alliance - King County,Perm. Supportive Housing,"Shoreline, WA 98133",North King County,98133,Not explicitly Emergency Shelter
+202,Jefferson Day Center,The Salvation Army - King County,Day Center,"420 4th Ave, Seattle, WA 98104",Seattle Metro,98104,Not explicitly Emergency Shelter
+203,30 Bellevue,Imagine Housing,Subsidized Housing,"Bellevue, WA 98004",East King County,98004,Not explicitly Emergency Shelter
+204,MHS King County Rapid Rehousing,Muslim Housing Services,Rapid Re-Housing,"Seattle, WA 98118",Seattle Metro,98118,Not explicitly Emergency Shelter
+205,Compass Center Day Program,Compass Housing Alliance - King County,Day Center,"210 Alaskan Way S, Seattle, WA 98104",Seattle Metro,98104,Not explicitly Emergency Shelter
+206,West Wing Shelter,Downtown Emergency Service Center,Emergency Shelter,"500 5th Ave, Seattle, WA 98104",Seattle Metro,98104,Retained
+207,Women's Emergency Shelter,Muslim Housing Services,Emergency Shelter,"Seattle, WA 98118",Seattle Metro,98118,Retained
+208,Burien Veterans Housing,Multi-Service Center,Transitional Housing,"Federal Way, WA 98003",South King County,98003,Not explicitly Emergency Shelter
+209,Nicky's House,The Sophia Way,Transitional Housing,"Bellevue, WA 98004",East King County,98004,Not explicitly Emergency Shelter
+210,Master Leasing - YouthCare,YouthCare,Transitional Housing,"Seattle, WA 98105",Seattle Metro,98105,Not explicitly Emergency Shelter
+211,On & Up,Porchlight,Subsidized Housing,"Bellevue, WA 98005",East King County,98005,Not explicitly Emergency Shelter
+212,Eastside Men's Shelter,Porchlight,Emergency Shelter,"13668 SE Eastgate Way, Bellevue, WA 98005",East King County,98005,Not explicit consistent Seattle location
+213,Eagle Village Interim Shelter,Chief Seattle Club,Tiny House Village,"1511 6th Ave S, Seattle, WA 98134",Seattle Metro,98134,Not explicitly Emergency Shelter
+214,Gardner House (Mt. Baker),Mercy Housing Northwest,Perm. Supportive Housing,"Seattle, WA 98144",Seattle Metro,98144,Not explicitly Emergency Shelter
+215,Safe Parking Pilot,Urban League of Seattle,Safe Parking,"105 14th Ave, Seattle, WA 98122",Seattle Metro,98122,Not explicitly Emergency Shelter
+216,YWCA Auburn Family PSH,"YWCA of Seattle, King and Snohomish Counties - King County",Perm. Supportive Housing,"Renton, WA 98057",South King County,98057,Not explicitly Emergency Shelter
+217,VTP Low-Demand,The Salvation Army - King County,Safe Haven,"Seattle, WA 98101",Seattle Metro,98101,Not explicitly Emergency Shelter
+218,Accelerator YMCA - New Arcadia PSH,YMCA of Greater Seattle,Perm. Supportive Housing,"Auburn, WA 98002",South King County,98002,Not explicitly Emergency Shelter
+219,Patricia K,Community House Mental Health,Perm. Supportive Housing,"Seattle, WA 98144",Seattle Metro,98144,Not explicitly Emergency Shelter
+220,Santos Place,Solid Ground,Perm. Supportive Housing,"Seattle, WA 98115",Seattle Metro,98115,Not explicitly Emergency Shelter
+221,Spirit Village at Cherry HIll,Low Income Housing Institute,Tiny House Village,"612 22nd Ave, Seattle, WA 98122",Seattle Metro,98122,Not explicitly Emergency Shelter
+222,Almquist Place (501 Rainier),Plymouth Housing Group,Perm. Supportive Housing,"Seattle, WA 98144",Seattle Metro,98144,Not explicitly Emergency Shelter
+223,Lakefront Community House,Low Income Housing Institute,Emergency Shelter,"600 N 130th St, Seattle, WA 98133",Seattle Metro,98133,Retained
+224,ULMS Young Adult Shelter,Urban League of Seattle,Emergency Shelter,"Seattle, WA 98122",Seattle Metro,98122,Retained
+225,YWCA Auburn Family City of Auburn,"YWCA of Seattle, King and Snohomish Counties - King County",Perm. Supportive Housing,"Renton, WA 98057",South King County,98057,Not explicitly Emergency Shelter
+226,Hobson Place,Downtown Emergency Service Center,Perm. Supportive Housing,"Seattle, WA 98144",Seattle Metro,98144,Not explicitly Emergency Shelter
+227,The Inn,Catholic Community Services - King County,Emergency Shelter,"1911 Aurora Ave N #307, Seattle, WA 98109",Seattle Metro,98109,Retained
+228,The Inn Safe Haven,Catholic Community Services - King County,Safe Haven,"Seattle, WA 98109",Seattle Metro,98109,Not explicitly Emergency Shelter
+229,Thea Bowman Apartments - VASH & VSHSL,Catholic Community Services - King County,Perm. Supportive Housing,"Kent, WA 98032",South King County,98032,Not explicitly Emergency Shelter
+230,Thea Bowman Apartments - KCHA,Catholic Community Services - King County,Perm. Supportive Housing,"Kent, WA 98032",South King County,98032,Not explicitly Emergency Shelter
+231,Master Leasing Housing,Weld Seattle,Transitional Housing,"Seattle, WA 98144",Seattle Metro,98144,Not explicitly Emergency Shelter
+232,Junction Point,Catholic Community Services - King County,Tiny House Village,"1132 N 128th St, Seattle, WA 98133",Seattle Metro,98133,Not explicitly Emergency Shelter
+233,Anchor Shelter,Catholic Community Services - King County,Emergency Shelter,"26225 Pacific Hwy S, Des Moines, WA 98198",South King County,98198,Not explicit consistent Seattle location
+234,Otto's Place,Compass Housing Alliance - King County,Emergency Shelter,"210 Alaskan Way S, Seattle, WA 98104",Seattle Metro,98104,Retained
+235,New Bethlehem Hotel,Catholic Community Services - King County,Emergency Shelter,"8045 120th Ave NE suite 100, Kirkland, WA 98033",East King County,98033,Not explicit consistent Seattle location
+236,New Bethlehem Place,Catholic Community Services - King County,Emergency Shelter,"8045 120th Ave NE suite 100, Kirkland, WA 98033",East King County,98033,Not explicit consistent Seattle location
+237,Lighthouse at SoDo,The Salvation Army - King County,Emergency Shelter,"1033 6th Ave S, Seattle, WA 98134",Seattle Metro,98134,Retained
+238,Aurora Oaks,Lake City Partners Ending Homelessness,Emergency Shelter,"16357 Aurora Ave N, Shoreline, WA 98133",North King County,98133,Not explicit consistent Seattle location
+239,WHEEL First Presbyterian,SHARE/WHEEL,Emergency Shelter,"715 Spring St, Seattle, WA 98104",Seattle Metro,98104,Retained
+240,Bunny Wilburn Shelter,Catholic Community Services - King County,Emergency Shelter,"1855 S Lane St, Seattle, WA 98144",Seattle Metro,98144,Retained
+241,HUD-VASH CCM,King County Veterans Program,Perm. Supportive Housing,"Seattle, WA 98115",Seattle Metro,98115,Not explicitly Emergency Shelter
+242,Rose Crest,Imagine Housing,Subsidized Housing,"Issaquah, WA 98027",Snoqualmie Valley,98027,Not explicitly Emergency Shelter
+243,Johnson Hill,Imagine Housing,Subsidized Housing,"Issaquah, WA 98027",East King County,98027,Not explicitly Emergency Shelter
+244,Andrew's Glen,Imagine Housing,Subsidized Housing,"Bellevue, WA 98006",East King County,98006,Not explicitly Emergency Shelter
+245,Chalet,Imagine Housing,Subsidized Housing,"Bellevue, WA 98007",East King County,98007,Not explicitly Emergency Shelter
+246,Kristin Benson Place,Plymouth Housing Group,Subsidized Housing,"Seattle, WA 98109",Seattle Metro,98109,Not explicitly Emergency Shelter
+247,SVSS Motel Voucher Program,Reclaim Snoqualmie Valley,Emergency Shelter,"Snoqualmie, WA 98065",Snoqualmie Valley,98065,Not explicit consistent Seattle location
+248,Harborview Hall Shelter,The Salvation Army - King County,Emergency Shelter,"326 9th Ave, Seattle, WA 98104",Seattle Metro,98104,Retained
+249,St. Martin de Porres Shelter,Catholic Community Services - King County,Emergency Shelter,"1561 Alaskan Way S, Seattle, WA 98134",Seattle Metro,98134,Retained
+250,Progressive Skyway Village,Low Income Housing Institute,Tiny House Village,"12429 56th Pl S, Seattle, WA 98178",Urban Unincorporated,98178,Not explicitly Emergency Shelter
+251,CCS Shelter RRH,Catholic Community Services - King County,Rapid Re-Housing,"Seattle, WA 98144",Seattle Metro,98144,Not explicitly Emergency Shelter
+252,MHS Shelter RRH Pilot,Muslim Housing Services,Rapid Re-Housing,"Seattle, WA 98118",Seattle Metro,98118,Not explicitly Emergency Shelter
+253,Home,Chief Seattle Club,Subsidized Housing,"Seattle, WA 98104",Seattle Metro,98104,Not explicitly Emergency Shelter
+254,Seattle Indian Center - Shelter Progam,Seattle Indian Center,Emergency Shelter,"157 Roy St, Seattle, WA 98109",Seattle Metro,98109,Retained
+255,Rosie's Tiny House Village,Low Income Housing Institute,Tiny House Village,"12201 Aurora Ave N, Seattle, WA 98133",Seattle Metro,98133,Not explicitly Emergency Shelter
+256,BENU Community Home,Africatown Community Land Trust,Emergency Shelter,"1601 E Yesler Wy, Seattle, WA 98122",Seattle Metro,98122,Retained
+257,Turina James (CoLEAD),Public Defender Association,Emergency Shelter,"1130 N Northgate Way, Seattle, WA 98133",Seattle Metro,98133,Retained
+258,Mary Pilgrim Inn,Downtown Emergency Service Center,Emergency Shelter,"14115 Aurora Ave N, Seattle, WA 98133",Seattle Metro,98133,Retained
+259,Noel House Enhanced Shelter,Catholic Community Services - King County,Emergency Shelter,"118 Bell St, Seattle, WA 98121",Seattle Metro,98121,Retained
+260,Bertha Pitts Campbell Place,Plymouth Housing Group,Perm. Supportive Housing,"Seattle, WA 98122",Seattle Metro,98122,Not explicitly Emergency Shelter
+261,Vine Maple Place,Vine Maple Place,Emergency Shelter,"21730 Dorre Don Way SE, Maple Valley, WA 98038",South East King County,98038,Not explicit consistent Seattle location
+262,Capella at Esterra Park,Imagine Housing,Subsidized Housing,"Redmond, WA 98052",East King County,98052,Not explicitly Emergency Shelter
+263,Sidney Wilson House,Catholic Community Services - King County,Perm. Supportive Housing,"Renton, WA 98057",South King County,98057,Not explicitly Emergency Shelter
+264,Day Shelter,Elizabeth Gregory Home,Day Center,"1604 NE 50th St, Seattle, WA 98105",Seattle Metro,98105,Not explicitly Emergency Shelter
+265,Bitter Lake,Downtown Emergency Service Center,Perm. Supportive Housing,"Seattle, WA 98133",Seattle Metro,98133,Not explicitly Emergency Shelter
+266,The Gateway,Downtown Emergency Service Center,Emergency Shelter,"12200 Stone Ave N, Seattle, WA 98133",Seattle Metro,98133,Retained
+267,Gossett Place,Low Income Housing Institute,Perm. Supportive Housing,"Seattle, WA 98105",Seattle Metro,98105,Not explicitly Emergency Shelter
+268,McDermott Place,Low Income Housing Institute,Perm. Supportive Housing,"Seattle, WA 98125",Seattle Metro,98125,Not explicitly Emergency Shelter
+269,June Leonard Place,Low Income Housing Institute,Perm. Supportive Housing,"Renton, WA 98057",South King County,98057,Not explicitly Emergency Shelter
+270,August Wilson Place,Low Income Housing Institute,Perm. Supportive Housing,"Bellevue, WA 98004",East King County,98004,Not explicitly Emergency Shelter
+271,Southend Village,Low Income Housing Institute,Tiny House Village,"9101 Martin Luther King Jr Way S, Seattle, WA 98118",Seattle Metro,98118,Not explicitly Emergency Shelter
+272,Marion West,Low Income Housing Institute,Perm. Supportive Housing,"Seattle, WA 98105",Seattle Metro,98105,Not explicitly Emergency Shelter
+273,Ernestine Anderson Place,Seamar Community Health Centers,Perm. Supportive Housing,"Seattle, WA 98144",Seattle Metro,98144,Not explicitly Emergency Shelter
+274,Riverton Park Village,Low Income Housing Institute,Tiny House Village,"3118 S 140th St, Seattle, WA 98168",South King County,98168,Not explicitly Emergency Shelter
+275,Miracle Village,Low Income Housing Institute,Tiny House Village,"14925 Interurban Ave S, Tukwila, WA 98168",South King County,98168,Not explicitly Emergency Shelter
+276,Salmonberry HtH,Chief Seattle Club,Perm. Supportive Housing,"Seattle, WA 98104",Seattle Metro,98104,Not explicitly Emergency Shelter
+277,Don's Place,Compass Housing Alliance - King County,Emergency Shelter,"9 16th St NW, Auburn, WA 98001",South King County,98001,Not explicit consistent Seattle location
+278,Blake House,Plymouth Housing Group,Perm. Supportive Housing,"Seattle, WA 98104",Seattle Metro,98104,Not explicitly Emergency Shelter
+279,RISE at Yancy Street,Transitional Resources,Perm. Supportive Housing,"Seattle, WA 98126",Seattle Metro,98126,Not explicitly Emergency Shelter
+280,Sophia Cottages,The Sophia Way,Transitional Housing,"Lake Forest Park, WA 98155",North King County,98155,Not explicitly Emergency Shelter
+281,Nicklesville - Northlake,Nickelsville,Tiny House Village,"3814 4th Ave NE, Seattle, WA 98105",Seattle Metro,98105,Not explicitly Emergency Shelter
+282,Nicklesville - Central District,Nickelsville,Tiny House Village,"805 21st Ave, Seattle, WA 98122",Seattle Metro,98122,Not explicitly Emergency Shelter
+283,Ray of Hope/Sundown Shelter,Auburn Food Bank,Emergency Shelter,"2806 Auburn Wy N, Auburn, WA 98002",South King County,98002,Not explicit consistent Seattle location
+284,VASH Renton Commons,VA Puget Sound Healthcare,Perm. Supportive Housing,"Renton, WA 98057",South King County,98057,Not explicitly Emergency Shelter
+285,Plymouth Crossing,Plymouth Housing Group,Perm. Supportive Housing,"Bellevue, WA 98005",East King County,98005,Not explicitly Emergency Shelter
+286,Westwood Apartments,Urban League of Seattle,Perm. Supportive Housing,"Seattle, WA 98105",Seattle Metro,98105,Not explicitly Emergency Shelter
+287,KCS Severe Weather Shelter,The Salvation Army - King County,Severe Weather Shelter,"Seattle, WA 98101",Seattle Metro,98101,Not explicitly Emergency Shelter
+288,SVSS Severe Weather Shelter,Reclaim Snoqualmie Valley,Severe Weather Shelter,"8224 Railroad Ave, Snoqualmie, WA 98065",Snoqualmie Valley,98065,Not explicitly Emergency Shelter
+289,Raven Village,Chief Seattle Club,Tiny House Village,"1414 NW Leary Wy, Seattle, WA 98107",Seattle Metro,98107,Not explicitly Emergency Shelter
+290,Helen's Place,The Sophia Way,Emergency Shelter,"8045 120th Ave NE suite 200, Kirkland, WA 98033",East King County,98033,Not explicit consistent Seattle location
+291,Burbridge Place - HtH,Downtown Emergency Service Center,Perm. Supportive Housing,"Seattle, WA 98103",Seattle Metro,98103,Not explicitly Emergency Shelter
+292,Burbridge Place,Downtown Emergency Service Center,Perm. Supportive Housing,"Seattle, WA 98103",Seattle Metro,98103,Not explicitly Emergency Shelter
+293,St. Margaret's Place,Catholic Community Services - King County,Perm. Supportive Housing,"Shoreline, WA 98133",North King County,98133,Not explicitly Emergency Shelter
+294,YMCA SKYS - South King County Youth Shelter TH,YMCA of Greater Seattle,Transitional Housing,"Auburn, WA 98002",South King County,98002,Not explicitly Emergency Shelter
+295,Maple Leaf Village,Low Income Housing Institute,Tiny House Village,"8531 Lake City Way NE, Seattle, WA 98115",Seattle Metro,98115,Not explicitly Emergency Shelter
+296,Henderson Village,Low Income Housing Institute,Tiny House Village,"Tiny House Village, 4849 S Henderson St, Seattle, WA 98118",Seattle Metro,98118,Not explicitly Emergency Shelter
+297,Jean Darsie Place,Low Income Housing Institute,Perm. Supportive Housing,"Seattle, WA 98105",Seattle Metro,98105,Not explicitly Emergency Shelter
+298,Salmonberry,Chief Seattle Club,Perm. Supportive Housing,"Seattle, WA 98125",Seattle Metro,98125,Not explicitly Emergency Shelter
+299,MIDST,Open Doors for Multicultural Families,Perm. Supportive Housing,"Kent, WA 98032",South King County,98032,Not explicitly Emergency Shelter
+300,Lifelong ROW Scattered Site Housing,Lifelong,Subsidized Housing,"Seattle, WA 98134",Seattle Metro,98134,Not explicitly Emergency Shelter
+301,King County Consolidate RRH - Neighborhood House,Neighborhood House,Rapid Re-Housing,"Seattle, WA 98144",Seattle Metro,98144,Not explicitly Emergency Shelter
+302,King County Consolidated RRH - ACHD,African Community Housing & Development,Rapid Re-Housing,"SeaTac, WA 98188",South King County,98188,Not explicitly Emergency Shelter
+303,Capitol Hill Recovery,Union Gospel Mission,Transitional Housing,"Seattle, WA 98122",Seattle Metro,98122,Not explicitly Emergency Shelter
+304,Transitional Housing,Acres of Diamonds,Transitional Housing,"Duvall, WA 98019",Snoqualmie Valley,98019,Not explicitly Emergency Shelter
+305,4-Plex,Hopelink,Transitional Housing,"Redmond, WA 98052",East King County,98052,Not explicitly Emergency Shelter
+306,Kensington Court,Hopelink,Transitional Housing,"Redmond, WA 98052",East King County,98052,Not explicitly Emergency Shelter
+307,Petter Court,Hopelink,Transitional Housing,"Redmond, WA 98052",East King County,98052,Not explicitly Emergency Shelter
+308,Salisbury Court,Hopelink,Transitional Housing,"Kirkland, WA 98034",East King County,98034,Not explicitly Emergency Shelter
+309,Salisbury Court Permanent Low Income,Hopelink,Perm. Supportive Housing,"Kirkland, WA 98034",East King County,98034,Not explicitly Emergency Shelter
+310,Bloomside,Downtown Emergency Service Center,Perm. Supportive Housing,"Burien, WA 98166",South King County,98166,Not explicitly Emergency Shelter
+311,Emergency Shelter Program,Neighborhood House,Emergency Shelter,"1225 S Weller St #510, Seattle, WA 98144",Seattle Metro,98144,Retained
+312,Uplift ROW Scattered Site Housing,Uplift Northwest,Subsidized Housing,"Seattle, WA 98121",Seattle Metro,98121,Not explicitly Emergency Shelter
+313,Haven Heights,The Salvation Army - King County,Emergency Shelter,"2122 152nd Ave NE, Redmond, WA 98052",East King County,98052,Not explicit consistent Seattle location
+314,Toft Terrace,Plymouth Housing Group,Perm. Supportive Housing,"Seattle, WA 98107",Seattle Metro,98107,Not explicitly Emergency Shelter
+315,Otto's Place - King County Veterans,Compass Housing Alliance - King County,Emergency Shelter,"210 Alaskan Way S, Seattle, WA 98104",Seattle Metro,98104,Retained
+316,Otto's Place - VA Veterans,Compass Housing Alliance - King County,Emergency Shelter,"77 S Washington St, Seattle, WA 98104",Seattle Metro,98104,Retained
+317,King County Consolidated RRH - LCSNW,Lutheran Community Services Northwest - KC,Rapid Re-Housing,"SeaTac, WA 98188",South King County,98188,Not explicitly Emergency Shelter
+318,Steel House,St. Stephen Housing Association,Transitional Housing,"Renton, WA 98058",South King County,98058,Not explicitly Emergency Shelter
+319,Highlands Inn,St. Stephen Housing Association,Transitional Housing,"Renton, WA 98058",South King County,98058,Not explicitly Emergency Shelter
+320,Harnett House,St. Stephen Housing Association,Transitional Housing,"Renton, WA 98058",South King County,98058,Not explicitly Emergency Shelter
+321,HOPWA Rent Assistance,Catholic Community Services - King County,Perm. Supportive Housing,"Seattle, WA 98144",Seattle Metro,98144,Not explicitly Emergency Shelter
+322,Roy Street Joint Component - RRH,YMCA of Greater Seattle,Rapid Re-Housing,"Seattle, WA 98144",Seattle Metro,98144,Not explicitly Emergency Shelter
+323,Q'mmunity House,Minority Veterans of America,Transitional Housing,"Seattle, WA 98106",Seattle Metro,98106,Not explicitly Emergency Shelter
+324,Kenmore Senior Women's Shelter,Lake City Partners Ending Homelessness,Emergency Shelter,"18118 73rd Ave NE, Kenmore, WA 98028",North King County,98028,Not explicit consistent Seattle location
+325,Allen Family Center,Mary's Place,Day Center,"3190 Martin Luther King Jr Way S, Seattle, WA 98144",Seattle Metro,98144,Not explicitly Emergency Shelter
+326,Roy St. Joint Component - TH,YMCA of Greater Seattle,Transitional Housing,"Seattle, WA 98144",Seattle Metro,98144,Not explicitly Emergency Shelter
+327,STAR Center,Downtown Emergency Service Center,Emergency Shelter,"619 3rd Ave, Seattle, WA 98104",Seattle Metro,98104,Retained
+328,Island Center Homes,Vashon Household,Subsidized Housing,"Vashon, WA 98070",Seattle Metro,98070,Not explicitly Emergency Shelter
+329,Pacific Apartments,Plymouth Housing Group,Perm. Supportive Housing,"317 Marion St, Seattle, WA 98104",Seattle Metro,98104,Not explicitly Emergency Shelter
+330,Westside Neighbors Shelter,Westside Neighbors Shelter,Emergency Shelter,"3618 SW Alaska St, Seattle, WA 98126",Seattle Metro,98126,Retained
+331,Your Hope and Future,Jesus is God Ministries,Transitional Housing,"Des Moines, WA 98198",South King County,98198,Not explicitly Emergency Shelter
+332,Operation Nightwatch,Operation Nightwatch,Emergency Shelter,"302 14th Ave S, Seattle, WA 98144",Seattle Metro,98144,Retained
+333,Shell,City of SeaTac,Emergency Shelter,"SeaTac, WA 98188",South King County,98188,Not explicit consistent Seattle location
+334,Shell,City of Seattle,Emergency Shelter,"Seattle, WA 98104",Seattle Metro,98104,Retained
+335,Sharyn Grayson House,Lavender Rights Project,Perm. Supportive Housing,"Seattle, WA 98102",Seattle Metro,98102,Not explicitly Emergency Shelter
+336,SSHA - Supportive Leasing,St. Stephen Housing Association,Subsidized Housing,"Renton, WA 98058",South King County,98058,Not explicitly Emergency Shelter
+337,Stepping Stones - Joint Component RRH,YMCA of Greater Seattle,Rapid Re-Housing,"Seattle, WA 98144",Seattle Metro,98144,Not explicitly Emergency Shelter
+338,Stepping Stones - Joint Component TH,YMCA of Greater Seattle,Transitional Housing,"Seattle, WA 98144",Seattle Metro,98144,Not explicitly Emergency Shelter
+339,Willows Service Center - Drop-in & Shelter,Friends of Youth,Day Center,"12735 Willows Rd NE, Kirkland, WA 98034",East King County,98034,Not explicitly Emergency Shelter
+340,Steven's Place,Downtown Emergency Service Center,Perm. Supportive Housing,"Seattle, WA 98119",Seattle Metro,98119,Not explicitly Emergency Shelter
+341,Clover Place,Downtown Emergency Service Center,Perm. Supportive Housing,"Seattle, WA 98103",Seattle Metro,98103,Not explicitly Emergency Shelter
+342,Sweetgrass Flats,Chief Seattle Club,Perm. Supportive Housing,"Seattle, WA 98122",Seattle Metro,98122,Not explicitly Emergency Shelter
+343,Booker House,Urban League of Seattle,Perm. Supportive Housing,"Federal Way, WA 98003",South King County,98003,Not explicitly Emergency Shelter
+344,The Glen,Mary's Place,Emergency Shelter,"1413 3rd Ave apartment 201, Seattle, WA 98101",Seattle Metro,98101,Retained
+345,LIHI - Permanent Housing With Services (no disability required),Low Income Housing Institute,Subsidized Housing,"Seattle, WA 98144",Seattle Metro,98144,Not explicitly Emergency Shelter
+346,LIHI - Permanent Housing (housing without services),Low Income Housing Institute,Subsidized Housing,"Seattle, WA 98144",Seattle Metro,98144,Not explicitly Emergency Shelter
+347,Sheila Stanton Place,Plymouth Housing Group,Perm. Supportive Housing,"Kirkland, WA 98033",East King County,98033,Not explicitly Emergency Shelter
+348,Aspen Terrace,VA Puget Sound Healthcare,Perm. Supportive Housing,"Seattle, WA 98122",Seattle Metro,98122,Not explicitly Emergency Shelter
+349,George Fleming Place,VA Puget Sound Healthcare,Perm. Supportive Housing,"Seattle, WA 98118",Seattle Metro,98118,Not explicitly Emergency Shelter
+350,Josephinum,VA Puget Sound Healthcare,Perm. Supportive Housing,"Seattle, WA 98101",Seattle Metro,98101,Not explicitly Emergency Shelter
+351,Longfellow Creek,VA Puget Sound Healthcare,Perm. Supportive Housing,"Seattle, WA 98106",Seattle Metro,98106,Not explicitly Emergency Shelter
+352,Southshore Court,VA Puget Sound Healthcare,Perm. Supportive Housing,"Seattle, WA 98118",Seattle Metro,98118,Not explicitly Emergency Shelter
+353,Wisteria Court,VA Puget Sound Healthcare,Perm. Supportive Housing,"Seattle, WA 98106",Seattle Metro,98106,Not explicitly Emergency Shelter
+354,FPOPS Family Emergency Shelter - Enumclaw,Family Promise of Puget Sound (King County),Emergency Shelter,"Spanaway, WA 98387",Pierce County,98387,Not explicit consistent Seattle location
+355,Olympic Hills (CoLEAD),Low Income Housing Institute,Tiny House Village,"3121 NE 133rd St, Seattle, WA 98125",Seattle Metro,98125,Not explicitly Emergency Shelter
+356,SODO Severe Weather Shelter,The Salvation Army - King County,Severe Weather Shelter,"1033 6th Ave S, Seattle, WA 98134",Seattle Metro,98134,Not explicitly Emergency Shelter
+357,Kasota Building,Uplift Northwest,Transitional Housing,"Seattle, WA 98121",Seattle Metro,98121,Not explicitly Emergency Shelter
+358,The Bungalow,SHARE/WHEEL,Emergency Shelter,"Seattle, WA 98101",Seattle Metro,98101,Retained
+359,Side of the Road Village,Low Income Housing Institute,Tiny House Village,"14820 Military Rd S, Tukwila, WA 98168",South King County,98168,Not explicitly Emergency Shelter
+360,HHTL,Hopelink,Subsidized Housing,"Kirkland, WA 98034",East King County,98034,Not explicitly Emergency Shelter
+361,William Booth Shelter,The Salvation Army - King County,Emergency Shelter,"811 Maynard Ave S, Seattle, WA 98134",Seattle Metro,98134,Retained
+362,Birch Grove,Downtown Emergency Service Center,Perm. Supportive Housing,"Seattle, WA 98125",Seattle Metro,98125,Not explicitly Emergency Shelter
+363,Nickelsville Brighton Village,Nickelsville,Tiny House Village,"7112 Rainier Ave S, Seattle, WA 98118",Seattle Metro,98118,Not explicitly Emergency Shelter
+364,The Clay Apartments - GPD,Low Income Housing Institute,Transitional Housing,"Seattle, WA 98122",Seattle Metro,98122,Not explicitly Emergency Shelter
+365,Bayside Enhanced Shelter,Everyone Deserves Housing,Tiny House Village,"1551 W Armory Way, Seattle, WA 98119",Seattle Metro,98119,Not explicitly Emergency Shelter
+366,Gregor House,St. Stephen Housing Association,Transitional Housing,"Renton, WA 98058",South King County,98058,Not explicitly Emergency Shelter
+367,Bayside RRH,Everyone Deserves Housing,Rapid Re-Housing,"Seattle, WA 98119",Seattle Metro,98119,Not explicitly Emergency Shelter
+368,Belmont Village,Low Income Housing Institute,Emergency Shelter,"1737 Belmont Ave, Seattle, WA 98122",Seattle Metro,98122,Retained
+369,Safe Parking,Lake Washington UMC,Safe Parking,"7525 132nd Ave NE, Kirkland, WA 98033",East King County,98033,Not explicitly Emergency Shelter
+370,Hepatitis Education Project,Hepatitis Education Program,Day Center,"1621 S Jackson St #201, Seattle, WA 98144",Seattle Metro,98144,Not explicitly Emergency Shelter
+371,Burien Day Center,Highline United Methodist Church,Day Center,"13015 1st Ave S, Burien, WA 98168",South King County,98168,Not explicitly Emergency Shelter
+372,Ray of Hope Day Center,Auburn Food Bank,Day Center,"2806 Auburn Wy N, Auburn, WA 98002",South King County,98002,Not explicitly Emergency Shelter
+373,Ray of Hope Safe Parking,Auburn Food Bank,Safe Parking,"2806 Auburn Wy N, Auburn, WA 98002",South King County,98002,Not explicitly Emergency Shelter
+374,Aurora Commons,Aurora Commons,Day Center,"8914 Aurora Ave N, Seattle, WA 98103",Seattle Metro,98103,Not explicitly Emergency Shelter
+375,Ballard Food Bank,Ballard Food Bank,Other,"1400 NW Leary Wy, Seattle, WA 98107",Seattle Metro,98107,Not explicitly Emergency Shelter
+376,Bread of Life Day Shelter,Bread of Life Mission,Day Center,"97 South Main St, Seattle, WA 98104",Seattle Metro,98104,Not explicitly Emergency Shelter
+377,Day Center,Immanuel Community Services,Day Center,"1215 Thomas St, Seattle, WA 98109",Seattle Metro,98109,Not explicitly Emergency Shelter
+378,Camp United We Stand,Camp United We Stand,Sanctioned Encampment,"18900 168th Ave NE, Woodinville, WA 98072",North King County,98072,Not explicitly Emergency Shelter
+379,St. John's Safe Parking,Catholic Community Services - King County,Safe Parking,"25810 156th Ave SE, Covington, WA 98042",South East King County,98042,Not explicitly Emergency Shelter
+380,Newport Presbyterian Safe Parking,Newport Presbyterian,Safe Parking,"4010 120th Ave SE, Bellevue, WA 98006",East King County,98006,Not explicitly Emergency Shelter
+381,Operation Nightwatch - Dispatch Center,Operation Nightwatch,Day Center,"Seattle, WA 98144",Seattle Metro,98144,Not explicitly Emergency Shelter
+382,Our Lady of Guadalupe Safe Parking,Urban League of Seattle,Safe Parking,"7000 35th Ave SW, Seattle, WA 98126",Seattle Metro,98126,Not explicitly Emergency Shelter
+383,Our Redeemer Safe Parking,Urban League of Seattle,Safe Parking,"2400 NW 85th St #120, Seattle, WA 98117",Seattle Metro,98117,Not explicitly Emergency Shelter
+384,Safe Parking,Overlake Christian Safe Parking,Safe Parking,"9900 Willows Rd NE, Redmond, WA 98052",East King County,98052,Not explicitly Emergency Shelter
+385,Harm Reduction Drop-In Center,People's Harm Reduction Alliance,Day Center,"Seattle, WA 98105",Seattle Metro,98105,Not explicitly Emergency Shelter
+386,Recovery Cafe South Lake Union,Recovery Cafe,Day Center,"2022 Boren Ave, Seattle, WA 98121",Seattle Metro,98121,Not explicitly Emergency Shelter
+387,Recovery Cafe SODO,Recovery Cafe,Day Center,"4202 6th Ave S, Seattle, WA 98108",Seattle Metro,98108,Not explicitly Emergency Shelter
+388,White Center Community Center Food Pantry,The Salvation Army - King County,Day Center,"Seattle, WA 98106",Seattle Metro,98106,Not explicitly Emergency Shelter
+389,Safe Parking,St. Jude’s Parish,Safe Parking,"10526 166th Ave NE, Redmond, WA 98052",East King County,98052,Not explicitly Emergency Shelter
+390,Drop-in,Street Youth Ministries,Day Center,"4540 15th Ave NE, Seattle, WA 98105",Seattle Metro,98105,Not explicitly Emergency Shelter
+391,Breakfast Program,Street Youth Ministries,Day Center,"4515 16th Ave NE, Seattle, WA 98105",Seattle Metro,98105,Not explicitly Emergency Shelter
+392,Severe Weather Shelter Seattle Center,The Salvation Army - King County,Severe Weather Shelter,"301 Mercer St, Seattle, WA 98109",Seattle Metro,98109,Not explicitly Emergency Shelter
+393,Christ Spirit Church South Beacon Hill Shelter,Urban League of Seattle,Severe Weather Shelter,"6115 Beacon Ave S, Seattle, WA 98108",Seattle Metro,98108,Not explicitly Emergency Shelter
+394,North King County Severe Weather Shelter,Urban League of Seattle,Severe Weather Shelter,"722 N 145th St, Shoreline, WA 98133",North King County,98133,Not explicitly Emergency Shelter
+395,Maple Valley Severe Weather Shelter,Ameke Enterprises,Severe Weather Shelter,"24219 Witte Rd SE, Maple Valley, WA 98038",South East King County,98038,Not explicitly Emergency Shelter
+396,Renton Severe Weather Program,Renton Ecumenical Association of Churches (REACH),Severe Weather Shelter,"501 S 4th St, Renton, WA 98057",South King County,98057,Not explicitly Emergency Shelter

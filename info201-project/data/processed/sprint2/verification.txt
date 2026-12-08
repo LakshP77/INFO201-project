@@ -1,0 +1,4 @@
+PASS: source and Sprint 1 file hashes unchanged
+PASS: import parsing; unique retained request IDs; one row per joined ZIP
+PASS: all 12 months retain records; counts reconcile at every ZIP and overall
+PASS: all raw rows accounted for by retained + excluded; saved ZIPs are text

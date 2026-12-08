@@ -1,0 +1,11 @@
+dataset,step,reason,entering,excluded,retained
+Shelters,1,Not explicitly Emergency Shelter,396,317,79
+Shelters,2,Not explicit consistent Seattle location,79,29,50
+Shelters,3,Missing or ambiguous five-digit address ZIP,50,0,50
+Shelters,4,ZIP outside verified study scope,50,0,50
+Shelters,5,Confirmed duplicate program removed,50,0,50
+Requests,1,Missing or unparseable Created Date,326083,0,326083
+Requests,2,Outside calendar year 2025,326083,249293,76790
+Requests,3,Explicit duplicate status,76790,10,76780
+Requests,4,Missing or invalid five-digit ZIP,76780,731,76049
+Requests,5,ZIP outside verified study scope,76049,22,76027
