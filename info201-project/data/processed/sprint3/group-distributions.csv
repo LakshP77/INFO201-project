@@ -1,0 +1,3 @@
+program_group,zip_count,retained_requests,mean_requests_per_zip,median_requests_per_zip,min_requests,q1_requests,q3_requests,max_requests,request_share_pct
+At least one listed program,13,43820,3370.769230769231,2956,1527,1996,3894,7276,57.63741828560906
+Zero listed programs,15,32207,2147.133333333333,1461,12,311.5,2391.5,10074,42.36258171439094

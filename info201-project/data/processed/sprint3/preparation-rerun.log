@@ -1,0 +1,113 @@
+
+Attaching package: 'dplyr'
+
+The following objects are masked from 'package:stats':
+
+    filter, lag
+
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+
+# A tibble: 10 × 6
+   dataset   step reason                                      entering excluded
+   <chr>    <int> <chr>                                          <int>    <int>
+ 1 Shelters     1 Not explicitly Emergency Shelter                 396      317
+ 2 Shelters     2 Not explicit consistent Seattle location          79       29
+ 3 Shelters     3 Missing or ambiguous five-digit address ZIP       50        0
+ 4 Shelters     4 ZIP outside verified study scope                  50        0
+ 5 Shelters     5 Confirmed duplicate program removed               50        0
+ 6 Requests     1 Missing or unparseable Created Date           326083        0
+ 7 Requests     2 Outside calendar year 2025                    326083   249293
+ 8 Requests     3 Explicit duplicate status                      76790       10
+ 9 Requests     4 Missing or invalid five-digit ZIP              76780      731
+10 Requests     5 ZIP outside verified study scope               76049       22
+   retained
+      <int>
+ 1       79
+ 2       50
+ 3       50
+ 4       50
+ 5       50
+ 6   326083
+ 7    76790
+ 8    76780
+ 9    76049
+10    76027
+# A tibble: 12 × 3
+   month   before_status_zip_filters retained_requests
+   <chr>                       <int>             <int>
+ 1 2025-01                      4198              4165
+ 2 2025-02                      4317              4288
+ 3 2025-03                      5877              5838
+ 4 2025-04                      5677              5637
+ 5 2025-05                      6855              6797
+ 6 2025-06                      6615              6565
+ 7 2025-07                      7770              7650
+ 8 2025-08                      8962              8864
+ 9 2025-09                      8332              8233
+10 2025-10                      7317              7234
+11 2025-11                      5728              5669
+12 2025-12                      5142              5087
+# A tibble: 28 × 5
+   zip   listed_emergency_shelter_programs retained_requests_2025 zip_presence 
+   <chr>                             <int>                  <int> <chr>        
+ 1 98101                                 5                   1693 Both         
+ 2 98102                                 0                   6493 Requests only
+ 3 98103                                 1                   4853 Both         
+ 4 98104                                11                   3894 Both         
+ 5 98105                                 1                   2073 Both         
+ 6 98106                                 0                   2184 Requests only
+ 7 98107                                 0                  10074 Requests only
+ 8 98108                                 0                   2264 Requests only
+ 9 98109                                 4                   3801 Both         
+10 98112                                 1                   2370 Both         
+11 98115                                 0                   2519 Requests only
+12 98116                                 0                    419 Requests only
+13 98117                                 0                   1461 Requests only
+14 98118                                 4                   1527 Both         
+15 98119                                 0                   1499 Requests only
+16 98121                                 6                   3667 Both         
+17 98122                                 4                   5865 Both         
+18 98125                                 0                   4187 Requests only
+19 98126                                 1                   1849 Both         
+20 98133                                 4                   2956 Both         
+21 98134                                 4                   1996 Both         
+22 98136                                 0                    320 Requests only
+23 98144                                 4                   7276 Both         
+24 98146                                 0                     12 Requests only
+25 98177                                 0                    303 Requests only
+26 98178                                 0                     24 Requests only
+27 98195                                 0                     12 Requests only
+28 98199                                 0                    436 Requests only
+   shelter_zero_meaning                                                         
+   <chr>                                                                        
+ 1 <NA>                                                                         
+ 2 Zero listed emergency shelter programs in filtered directory; not proof none…
+ 3 <NA>                                                                         
+ 4 <NA>                                                                         
+ 5 <NA>                                                                         
+ 6 Zero listed emergency shelter programs in filtered directory; not proof none…
+ 7 Zero listed emergency shelter programs in filtered directory; not proof none…
+ 8 Zero listed emergency shelter programs in filtered directory; not proof none…
+ 9 <NA>                                                                         
+10 <NA>                                                                         
+11 Zero listed emergency shelter programs in filtered directory; not proof none…
+12 Zero listed emergency shelter programs in filtered directory; not proof none…
+13 Zero listed emergency shelter programs in filtered directory; not proof none…
+14 <NA>                                                                         
+15 Zero listed emergency shelter programs in filtered directory; not proof none…
+16 <NA>                                                                         
+17 <NA>                                                                         
+18 Zero listed emergency shelter programs in filtered directory; not proof none…
+19 <NA>                                                                         
+20 <NA>                                                                         
+21 <NA>                                                                         
+22 Zero listed emergency shelter programs in filtered directory; not proof none…
+23 <NA>                                                                         
+24 Zero listed emergency shelter programs in filtered directory; not proof none…
+25 Zero listed emergency shelter programs in filtered directory; not proof none…
+26 Zero listed emergency shelter programs in filtered directory; not proof none…
+27 Zero listed emergency shelter programs in filtered directory; not proof none…
+28 Zero listed emergency shelter programs in filtered directory; not proof none…
+Preparation checks passed. Outputs: data/processed/sprint2 

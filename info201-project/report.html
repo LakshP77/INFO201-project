@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>INFO 201 — Sprint 1: Data and Setup Audit</title>
+<title>Listed Emergency Shelter Programs and Encampment Service Requests</title>
 <style>
 
 span.smallcaps{font-variant: small-caps;}
@@ -2210,17 +2210,29 @@ vertical-align: -.125em;
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#scope" id="toc-scope" class="nav-link active" data-scroll-target="#scope">Scope</a></li>
-  <li><a href="#dataset-inventory-and-row-meaning" id="toc-dataset-inventory-and-row-meaning" class="nav-link" data-scroll-target="#dataset-inventory-and-row-meaning">Dataset inventory and row meaning</a>
+  <li><a href="#research-question" id="toc-research-question" class="nav-link active" data-scroll-target="#research-question">Research question</a></li>
+  <li><a href="#data-description" id="toc-data-description" class="nav-link" data-scroll-target="#data-description">Data description</a></li>
+  <li><a href="#preparation-and-verification" id="toc-preparation-and-verification" class="nav-link" data-scroll-target="#preparation-and-verification">Preparation and verification</a>
   <ul class="collapse">
-  <li><a href="#shelter-column-names" id="toc-shelter-column-names" class="nav-link" data-scroll-target="#shelter-column-names">Shelter column names</a></li>
-  <li><a href="#encampment-report-column-names" id="toc-encampment-report-column-names" class="nav-link" data-scroll-target="#encampment-report-column-names">Encampment report column names</a></li>
+  <li><a href="#packages-and-output-location" id="toc-packages-and-output-location" class="nav-link" data-scroll-target="#packages-and-output-location">Packages and output location</a></li>
+  <li><a href="#re-run-the-existing-preparation" id="toc-re-run-the-existing-preparation" class="nav-link" data-scroll-target="#re-run-the-existing-preparation">Re-run the existing preparation</a></li>
+  <li><a href="#compare-the-saved-and-regenerated-results" id="toc-compare-the-saved-and-regenerated-results" class="nav-link" data-scroll-target="#compare-the-saved-and-regenerated-results">Compare the saved and regenerated results</a></li>
+  <li><a href="#filtering-and-geography" id="toc-filtering-and-geography" class="nav-link" data-scroll-target="#filtering-and-geography">Filtering and geography</a></li>
+  <li><a href="#month-coverage" id="toc-month-coverage" class="nav-link" data-scroll-target="#month-coverage">Month coverage</a></li>
   </ul></li>
-  <li><a href="#date-coverage" id="toc-date-coverage" class="nav-link" data-scroll-target="#date-coverage">Date coverage</a></li>
-  <li><a href="#missing-values-and-potential-duplicates" id="toc-missing-values-and-potential-duplicates" class="nav-link" data-scroll-target="#missing-values-and-potential-duplicates">Missing values and potential duplicates</a></li>
-  <li><a href="#potential-comparison-fields-and-limitations" id="toc-potential-comparison-fields-and-limitations" class="nav-link" data-scroll-target="#potential-comparison-fields-and-limitations">Potential comparison fields and limitations</a></li>
-  <li><a href="#reproducible-data-audit" id="toc-reproducible-data-audit" class="nav-link" data-scroll-target="#reproducible-data-audit">Reproducible data audit</a></li>
-  <li><a href="#setup-verification" id="toc-setup-verification" class="nav-link" data-scroll-target="#setup-verification">Setup verification</a></li>
+  <li><a href="#preliminary-results" id="toc-preliminary-results" class="nav-link" data-scroll-target="#preliminary-results">Preliminary results</a>
+  <ul class="collapse">
+  <li><a href="#each-zips-share-of-requests-and-listed-programs" id="toc-each-zips-share-of-requests-and-listed-programs" class="nav-link" data-scroll-target="#each-zips-share-of-requests-and-listed-programs">Each ZIP’s share of requests and listed programs</a></li>
+  <li><a href="#zips-with-the-highest-request-counts" id="toc-zips-with-the-highest-request-counts" class="nav-link" data-scroll-target="#zips-with-the-highest-request-counts">ZIPs with the highest request counts</a></li>
+  <li><a href="#zips-with-the-most-listed-emergency-shelter-programs" id="toc-zips-with-the-most-listed-emergency-shelter-programs" class="nav-link" data-scroll-target="#zips-with-the-most-listed-emergency-shelter-programs">ZIPs with the most listed emergency shelter programs</a></li>
+  <li><a href="#requests-in-zips-with-zero-versus-at-least-one-listed-program" id="toc-requests-in-zips-with-zero-versus-at-least-one-listed-program" class="nav-link" data-scroll-target="#requests-in-zips-with-zero-versus-at-least-one-listed-program">Requests in ZIPs with zero versus at least one listed program</a></li>
+  <li><a href="#exploratory-scatterplot" id="toc-exploratory-scatterplot" class="nav-link" data-scroll-target="#exploratory-scatterplot">Exploratory scatterplot</a></li>
+  </ul></li>
+  <li><a href="#interpretation-and-limitations" id="toc-interpretation-and-limitations" class="nav-link" data-scroll-target="#interpretation-and-limitations">Interpretation and limitations</a>
+  <ul class="collapse">
+  <li><a href="#remaining-follow-up-and-next-sprint" id="toc-remaining-follow-up-and-next-sprint" class="nav-link" data-scroll-target="#remaining-follow-up-and-next-sprint">Remaining follow-up and next sprint</a></li>
+  </ul></li>
+  <li><a href="#reproducing-this-report" id="toc-reproducing-this-report" class="nav-link" data-scroll-target="#reproducing-this-report">Reproducing this report</a></li>
   </ul>
 </nav>
 </div>
@@ -2228,7 +2240,8 @@ vertical-align: -.125em;
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">INFO 201 — Sprint 1: Data and Setup Audit</h1>
+<h1 class="title">Listed Emergency Shelter Programs and Encampment Service Requests</h1>
+<p class="subtitle lead">INFO 201 - Sprint 3 preliminary report</p>
 </div>
 
 
@@ -2245,242 +2258,854 @@ vertical-align: -.125em;
 </header>
 
 
-<section id="scope" class="level2">
-<h2 class="anchored" data-anchor-id="scope">Scope</h2>
-<p>Sprint 1 only. The group selected <strong>homeless shelters and encampment reports</strong>. The park bench CSV remains unchanged and is outside the selected comparison. No research question, hypothesis, substantive analysis, or causal claim has been chosen. All checks below use the local CSVs; no source documentation was supplied to verify collection methods, completeness, geographic definitions, or field definitions.</p>
+<section id="research-question" class="level2">
+<h2 class="anchored" data-anchor-id="research-question">Research question</h2>
+<p><strong>How does the number of listed emergency shelter programs relate to the number of encampment service requests across Seattle ZIP codes?</strong></p>
+<p>This descriptive study compares ZIP-level counts from a local program directory with retained service requests dated in 2025. It does not measure shelter beds, people experiencing homelessness, or distinct encampments. The plot below is exploratory; Sprint 4 will polish the three planned final figures.</p>
+<p>The original Sprint 1 audit is preserved as <a href="sprint1-report.qmd">Quarto source</a> and <a href="sprint1-report.html">rendered HTML</a>. The <a href="analysis-plan.md">Sprint 2 analysis plan</a> documents the filtering decisions, geographic references and unresolved provenance.</p>
 </section>
-<section id="dataset-inventory-and-row-meaning" class="level2">
-<h2 class="anchored" data-anchor-id="dataset-inventory-and-row-meaning">Dataset inventory and row meaning</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 21%">
-<col style="width: 28%">
-<col style="width: 28%">
-<col style="width: 21%">
-</colgroup>
+<section id="data-description" class="level2">
+<h2 class="anchored" data-anchor-id="data-description">Data description</h2>
+<p><code>homeless_shelters.csv</code> has 396 program/service entries and 14 columns. The first line is a <code>Table 1</code> preamble. A row is a directory listing, which may describe a program component rather than a unique building. We use exact <code>Emergency Shelter</code> classification as a proxy for overnight emergency programs. Hours and current operation have not been independently verified. Day centers and all other types are excluded. <code>Unit Number</code> is not used as capacity or in the program counts.</p>
+<p><code>Unauthorized_Encampment_Reports_20261208.csv</code> has 326,083 service request records and 19 columns. The analysis retains calendar year 2025, excludes two explicit duplicate status categories, and applies the Sprint 2 ZIP rules. Remaining requests may still describe the same encampment or repeated conditions at a site.</p>
+<p><strong>Source follow-up for Gio:</strong> the shelter publisher/dataset title, original public download link and snapshot date remain unavailable in the project documentation. The directory has no date field. We cannot establish that these programs operated during 2025, that its listings are complete, or that directory addresses always identify service locations rather than offices.</p>
+</section>
+<section id="preparation-and-verification" class="level2">
+<h2 class="anchored" data-anchor-id="preparation-and-verification">Preparation and verification</h2>
+<section id="packages-and-output-location" class="level3">
+<h3 class="anchored" data-anchor-id="packages-and-output-location">Packages and output location</h3>
+<p>Load packages once in this report. readr preserves ZIPs as text, dplyr performs ZIP-level summaries, and ggplot2 creates the exploratory figure. knitr formats tables without changing their underlying numeric values.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readr)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Attaching package: &#39;dplyr&#39;</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following objects are masked from &#39;package:stats&#39;:
+
+    filter, lag</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following objects are masked from &#39;package:base&#39;:
+
+    intersect, setdiff, setequal, union</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>analysis_dir <span class="ot">&lt;-</span> <span class="st">&quot;data/processed/sprint3&quot;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(analysis_dir, <span class="at">recursive =</span> <span class="cn">TRUE</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="re-run-the-existing-preparation" class="level3">
+<h3 class="anchored" data-anchor-id="re-run-the-existing-preparation">Re-run the existing preparation</h3>
+<p>Read the saved Sprint 2 comparison before rerunning the original script. Run the script in a separate R process so its intermediate objects do not replace this report’s analysis objects. It reuses all reviewed filtering logic and writes a preparation log. The preparation script’s own package setup runs in that separate process. No raw CSVs are changed.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>comparison_path <span class="ot">&lt;-</span> <span class="st">&quot;data/processed/sprint2/zip-comparison.csv&quot;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>previous_comparison <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(comparison_path,</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">col_types =</span> <span class="fu">cols</span>(<span class="at">zip =</span> <span class="fu">col_character</span>()), <span class="at">show_col_types =</span> <span class="cn">FALSE</span>) <span class="sc">%&gt;%</span> <span class="fu">arrange</span>(zip)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>preparation_log <span class="ot">&lt;-</span> <span class="fu">file.path</span>(analysis_dir, <span class="st">&quot;preparation-rerun.log&quot;</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>preparation_status <span class="ot">&lt;-</span> <span class="fu">system2</span>(<span class="fu">file.path</span>(<span class="fu">R.home</span>(<span class="st">&quot;bin&quot;</span>), <span class="st">&quot;Rscript.exe&quot;</span>),</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">args =</span> <span class="st">&quot;prepare-sprint2.R&quot;</span>, <span class="at">stdout =</span> preparation_log, <span class="at">stderr =</span> preparation_log)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(preparation_status <span class="sc">==</span> <span class="dv">0</span>)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>zip_data <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(comparison_path,</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">col_types =</span> <span class="fu">cols</span>(<span class="at">zip =</span> <span class="fu">col_character</span>()), <span class="at">show_col_types =</span> <span class="cn">FALSE</span>) <span class="sc">%&gt;%</span> <span class="fu">arrange</span>(zip)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="compare-the-saved-and-regenerated-results" class="level3">
+<h3 class="anchored" data-anchor-id="compare-the-saved-and-regenerated-results">Compare the saved and regenerated results</h3>
+<p>Matching totals alone could hide changes between ZIPs, so compare the entire saved and regenerated tables as well as totals. Unique ZIPs ensure the unit of analysis is one ZIP, rather than a shelter-request pair. Stop the render if any check fails.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>tables_match <span class="ot">&lt;-</span> <span class="fu">isTRUE</span>(<span class="fu">all.equal</span>(previous_comparison, zip_data))</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>verification <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">check =</span> <span class="fu">c</span>(<span class="st">&quot;Saved and regenerated tables agree in every field&quot;</span>,</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Exactly 28 rows&quot;</span>, <span class="st">&quot;One row per ZIP&quot;</span>, <span class="st">&quot;50 listed emergency shelter programs&quot;</span>,</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;76,027 retained service requests&quot;</span>),</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">passed =</span> <span class="fu">c</span>(tables_match, <span class="fu">nrow</span>(zip_data) <span class="sc">==</span> <span class="dv">28</span>, <span class="fu">n_distinct</span>(zip_data<span class="sc">$</span>zip) <span class="sc">==</span> <span class="fu">nrow</span>(zip_data),</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sum</span>(zip_data<span class="sc">$</span>listed_emergency_shelter_programs) <span class="sc">==</span> <span class="dv">50</span>,</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sum</span>(zip_data<span class="sc">$</span>retained_requests_2025) <span class="sc">==</span> <span class="dv">76027</span>)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(verification<span class="sc">$</span>passed))</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(verification, <span class="fu">file.path</span>(analysis_dir, <span class="st">&quot;verification.csv&quot;</span>))</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(verification)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th>File</th>
-<th style="text-align: right;">Data rows</th>
-<th style="text-align: right;">Columns</th>
-<th>Row meaning</th>
+<th style="text-align: left;">check</th>
+<th style="text-align: left;">passed</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>homeless_shelters.csv</code></td>
+<td style="text-align: left;">Saved and regenerated tables agree in every field</td>
+<td style="text-align: left;">TRUE</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Exactly 28 rows</td>
+<td style="text-align: left;">TRUE</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">One row per ZIP</td>
+<td style="text-align: left;">TRUE</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">50 listed emergency shelter programs</td>
+<td style="text-align: left;">TRUE</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">76,027 retained service requests</td>
+<td style="text-align: left;">TRUE</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The regenerated table agrees with the saved Sprint 2 comparison: 50 listed emergency shelter programs and 76,027 retained service requests across 28 unique ZIPs. No numerical or field-level differences were found.</p>
+</section>
+<section id="filtering-and-geography" class="level3">
+<h3 class="anchored" data-anchor-id="filtering-and-geography">Filtering and geography</h3>
+<p>Shelter entries require explicit <code>Emergency Shelter</code> type, a Seattle city/state address, agreeing <code>Seattle Metro</code> subregion, and one unambiguous ZIP within the fixed 28-ZIP scope. City/ZIP-only addresses are sufficient at this resolution; their precise service sites remain unverified. The 317 non-emergency listings and 29 inconsistent/non-Seattle locations are excluded. No program entries were removed as confirmed duplicates: distinct named listings at shared sites were retained, with potential overlaps flagged for Gio.</p>
+<p>Requests require a parseable date in January 1-December 31, 2025, status other than <code>Duplicate (Closed)</code> or <code>Closed as Duplicate</code>, a five-digit ZIP, and membership in the same study scope. ZIPs are text throughout. The following table records sequential exclusions; each row is excluded at its first failing step.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>filtering_counts <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;data/processed/sprint2/filtering-counts.csv&quot;</span>,</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(filtering_counts)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 5%">
+<col style="width: 51%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">dataset</th>
+<th style="text-align: right;">step</th>
+<th style="text-align: left;">reason</th>
+<th style="text-align: right;">entering</th>
+<th style="text-align: right;">excluded</th>
+<th style="text-align: right;">retained</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Shelters</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Not explicitly Emergency Shelter</td>
 <td style="text-align: right;">396</td>
-<td style="text-align: right;">14</td>
-<td>Confirmed: a row has a program name, agency, project type, address, and service attributes. Interpretation: a listed program/service entry, which may share a provider or site with other entries. It is not necessarily a distinct building or an emergency shelter.</td>
+<td style="text-align: right;">317</td>
+<td style="text-align: right;">79</td>
 </tr>
 <tr class="even">
-<td><code>Unauthorized_Encampment_Reports_20261208.csv</code></td>
-<td style="text-align: right;">326,083</td>
-<td style="text-align: right;">19</td>
-<td>Confirmed: each row has a distinct nonmissing service request number and a created date. Interpretation: an encampment-related service request/report, not a unique encampment, person, or verified incident. Different requests may concern the same site.</td>
+<td style="text-align: left;">Shelters</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">Not explicit consistent Seattle location</td>
+<td style="text-align: right;">79</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Shelters</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">Missing or ambiguous five-digit address ZIP</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Shelters</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">ZIP outside verified study scope</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Shelters</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">Confirmed duplicate program removed</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Requests</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Missing or unparseable Created Date</td>
+<td style="text-align: right;">326083</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">326083</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Requests</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">Outside calendar year 2025</td>
+<td style="text-align: right;">326083</td>
+<td style="text-align: right;">249293</td>
+<td style="text-align: right;">76790</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Requests</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">Explicit duplicate status</td>
+<td style="text-align: right;">76790</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">76780</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Requests</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">Missing or invalid five-digit ZIP</td>
+<td style="text-align: right;">76780</td>
+<td style="text-align: right;">731</td>
+<td style="text-align: right;">76049</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Requests</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">ZIP outside verified study scope</td>
+<td style="text-align: right;">76049</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">76027</td>
 </tr>
 </tbody>
 </table>
-<p>The shelter file begins with a one-line <code>Table 1</code> preamble; the second line is the header and is not a data row. Both selected datasets individually exceed the five-variable requirement: 14 and 19 columns, or <strong>33 columns across the two files</strong>. Their names are distinct. This meets the numeric requirement, but column count alone does not establish that a proposed comparison is valid.</p>
-<section id="shelter-column-names" class="level3">
-<h3 class="anchored" data-anchor-id="shelter-column-names">Shelter column names</h3>
-<p><code>Program Name</code>, <code>Agency</code>, <code>Project Type</code>, <code>Address</code>, <code>Subregion</code>, <code>Eligibility</code>, <code>Gender Served</code>, <code>Access</code>, <code>Unit Number</code>, <code>Length of Stay</code>, <code>Sobriety Policies</code>, <code>Partners Allowed</code>, <code>Services</code>, <code>Amenities</code>.</p>
+</div>
+</div>
+<p>The existing preparation separately aggregates programs and requests before a one-to-one full join on ZIP; joining individual records would multiply counts. Fifteen ZIPs have requests without a matching shelter listing. Their zeros mean <strong>zero listed emergency shelter programs in this filtered directory</strong>, not that no shelters exist there. No shelter-only ZIPs occur.</p>
+<p>The scope is the 28 enumerated ZIP regions in the Sprint 2 plan, not exact point clipping to Seattle municipal limits. Some ZIPs cross boundaries. Shelter city labels/subregions and request ZIPs also offer different geographic evidence. The 22 otherwise eligible requests in peripheral ZIP 98155 remain excluded under the original scope; this is not proof that all addresses in that ZIP are outside Seattle. We preserve these choices rather than redefining geography after seeing the relationship.</p>
 </section>
-<section id="encampment-report-column-names" class="level3">
-<h3 class="anchored" data-anchor-id="encampment-report-column-names">Encampment report column names</h3>
-<p><code>Service Request Number</code>, <code>Created Date</code>, <code>Method Received</code> (includes a trailing space in the source header), <code>Status</code>, <code>Location</code>, <code>X_Value</code>, <code>Y_Value</code>, <code>Latitude</code>, <code>Longitude</code>, <code>Latitude/Longitude</code>, <code>ZIP Code</code>, <code>Council District</code>, <code>Police Precinct</code>, <code>Community Reporting Area</code>, <code>Are there people present?</code>, <code>Are there tents, structures, or tarps?</code>, <code>Are there RVs/cars/misc. vehicles?</code>, <code>Is the encampment blocking access?</code>, <code>Is there trash or debris?</code>.</p>
-</section>
-</section>
-<section id="date-coverage" class="level2">
-<h2 class="anchored" data-anchor-id="date-coverage">Date coverage</h2>
-<p>The encampment file’s <code>Created Date</code> spans <strong>2018-04-02 through 2026-12-07</strong>. All 326,083 values parse as US month/day/year dates. Coverage here uses the calendar date portion of the timestamps; timezone information is not supplied. The filename’s <code>20261208</code> suffix is not itself a record date or proof of the export’s collection method. The range does not establish uninterrupted reporting.</p>
-<p>The shelter file has <strong>no date field</strong>. Its snapshot date, operating dates, and historical coverage are unknown. <code>Length of Stay</code> describes a program attribute, not an observation date. A historical year-by-year comparison of shelter supply against reports is not supported by these files alone.</p>
-</section>
-<section id="missing-values-and-potential-duplicates" class="level2">
-<h2 class="anchored" data-anchor-id="missing-values-and-potential-duplicates">Missing values and potential duplicates</h2>
-<p>The reproducible audit below lists missing counts and percentages for <strong>every column</strong>. Missing means an empty cell, whitespace-only value, or literal <code>NA</code>; this does not automatically classify other textual placeholders or zero values as missing. No rows are removed or imputed. Import preserves headers and reads values as text so IDs and ZIP codes retain their original form.</p>
-<ul>
-<li><strong>Shelters:</strong> <code>Partners Allowed</code> is missing in 280 rows (70.71%), <code>Amenities</code> in 269 (67.93%), <code>Access</code> in 211 (53.28%), <code>Sobriety Policies</code> in 190 (47.98%), <code>Length of Stay</code> in 100 (25.25%), <code>Services</code> in 56 (14.14%), and <code>Unit Number</code> in 36 (9.09%). The other seven fields have no missing cells by this definition. There are zero exact duplicate rows and three repeated program-name occurrences beyond the first. Repeated names are candidates for review, not confirmed errors; a program may have multiple entries. There is no explicit unique program ID.</li>
-<li><strong>Encampment reports:</strong> zero exact duplicate rows and zero repeated request numbers. Nevertheless, status values include <strong>13,463 <code>Duplicate (Closed)</code></strong> and <strong>252 <code>Closed as Duplicate</code></strong> records. These 13,715 reports should not be treated as distinct encampments. The five condition questions are missing in roughly 26–28% of rows; missing responses must not become “No.” <code>Community Reporting Area</code> is missing in 64,167 rows (19.68%), ZIP code in 8,294 (2.54%), and latitude and longitude in 507 each (0.16%). <code>X_Value</code> and <code>Y_Value</code> each contain 379 zeros, which are potential location placeholders despite having no empty cells.</li>
-</ul>
-</section>
-<section id="potential-comparison-fields-and-limitations" class="level2">
-<h2 class="anchored" data-anchor-id="potential-comparison-fields-and-limitations">Potential comparison fields and limitations</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
+<section id="month-coverage" class="level3">
+<h3 class="anchored" data-anchor-id="month-coverage">Month coverage</h3>
+<p>All 12 months retain records. Month presence does not establish that all events were reported or that reporting systems operated without interruption.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>months <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;data/processed/sprint2/monthly-coverage-2025.csv&quot;</span>,</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">nrow</span>(months) <span class="sc">==</span> <span class="dv">12</span>, <span class="fu">all</span>(months<span class="sc">$</span>retained_requests <span class="sc">&gt;</span> <span class="dv">0</span>),</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sum</span>(months<span class="sc">$</span>retained_requests) <span class="sc">==</span> <span class="fu">sum</span>(zip_data<span class="sc">$</span>retained_requests_2025))</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(months)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th>Shelter fields</th>
-<th>Encampment fields</th>
-<th>Possible use and prerequisites</th>
+<th style="text-align: left;">month</th>
+<th style="text-align: right;">before_status_zip_filters</th>
+<th style="text-align: right;">retained_requests</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>Address</code>, <code>Subregion</code></td>
-<td><code>Location</code>, <code>ZIP Code</code>, <code>Council District</code>, <code>Community Reporting Area</code>, <code>Latitude</code>, <code>Longitude</code></td>
-<td>Geographic comparison after defining a shared area. Shelter addresses would need validation and geocoding or carefully checked ZIP extraction; some may contain only a city/ZIP. Shelter subregions do not directly equal report council districts or reporting areas.</td>
+<td style="text-align: left;">2025-01</td>
+<td style="text-align: right;">4198</td>
+<td style="text-align: right;">4165</td>
 </tr>
 <tr class="even">
-<td><code>Project Type</code>, <code>Services</code>, <code>Eligibility</code>, <code>Gender Served</code></td>
-<td>Condition questions, <code>Status</code>, <code>Method Received</code></td>
-<td>Describe program types and reported site conditions within matched areas. These are different concepts and have no direct row-level join key. Validate categories and multi-value fields first.</td>
+<td style="text-align: left;">2025-02</td>
+<td style="text-align: right;">4317</td>
+<td style="text-align: right;">4288</td>
 </tr>
 <tr class="odd">
-<td><code>Unit Number</code></td>
-<td><code>Service Request Number</code> (for report counts)</td>
-<td>A possible area-level supply/report-volume comparison only after confirming what “Unit Number” measures. It must not be assumed to be beds, available capacity, or a count of people. Report counts reflect reporting activity rather than a population count.</td>
+<td style="text-align: left;">2025-03</td>
+<td style="text-align: right;">5877</td>
+<td style="text-align: right;">5838</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2025-04</td>
+<td style="text-align: right;">5677</td>
+<td style="text-align: right;">5637</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2025-05</td>
+<td style="text-align: right;">6855</td>
+<td style="text-align: right;">6797</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2025-06</td>
+<td style="text-align: right;">6615</td>
+<td style="text-align: right;">6565</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2025-07</td>
+<td style="text-align: right;">7770</td>
+<td style="text-align: right;">7650</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2025-08</td>
+<td style="text-align: right;">8962</td>
+<td style="text-align: right;">8864</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2025-09</td>
+<td style="text-align: right;">8332</td>
+<td style="text-align: right;">8233</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2025-10</td>
+<td style="text-align: right;">7317</td>
+<td style="text-align: right;">7234</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2025-11</td>
+<td style="text-align: right;">5728</td>
+<td style="text-align: right;">5669</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2025-12</td>
+<td style="text-align: right;">5142</td>
+<td style="text-align: right;">5087</td>
 </tr>
 </tbody>
 </table>
-<p>The shelter directory includes permanent supportive housing, rapid re-housing, day centers, and other project types as well as emergency shelters. It includes areas outside Seattle (including one Pierce County entry); a shared geographic scope must be chosen. Encampment records also span several years while shelter timing is unknown. Raw report totals cannot establish need, prevalence, causation, or service effectiveness. No merge or comparative analysis has been performed.</p>
-</section>
-<section id="reproducible-data-audit" class="level2">
-<h2 class="anchored" data-anchor-id="reproducible-data-audit">Reproducible data audit</h2>
-<p>The helper script performs only inventory and data-quality checks. Its executed code and full results appear below; it leaves the CSVs untouched. Identifier checks count occurrences beyond the first nonmissing value. Exact duplicate checks use all imported columns. Category and coordinate summaries diagnose comparability.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;sprint1-audit.R&quot;</span>, <span class="at">echo =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-&gt; files &lt;- c(&quot;homeless_shelters.csv&quot;, &quot;Unauthorized_Encampment_Reports_20261208.csv&quot;)
-
-&gt; datasets &lt;- setNames(lapply(files, function(f) {
-+     read.csv(file.path(&quot;data&quot;, f), check.names = FALSE, fileEncoding = &quot;UTF-8-BOM&quot;, 
-+         sk .... [TRUNCATED] 
-
-&gt; for (filename in names(datasets)) {
-+     d &lt;- datasets[[filename]]
-+     cat(&quot;\nDATASET:&quot;, filename, &quot;\nRows:&quot;, nrow(d), &quot;Columns:&quot;, 
-+         nco .... [TRUNCATED] 
-
-DATASET: homeless_shelters.csv 
-Rows: 396 Columns: 14 
-            Column Missing Percent
-      Program Name       0    0.00
-            Agency       0    0.00
-      Project Type       0    0.00
-           Address       0    0.00
-         Subregion       0    0.00
-       Eligibility       0    0.00
-     Gender Served       0    0.00
-            Access     211   53.28
-       Unit Number      36    9.09
-    Length of Stay     100   25.25
- Sobriety Policies     190   47.98
-  Partners Allowed     280   70.71
-          Services      56   14.14
-         Amenities     269   67.93
-Exact duplicate rows beyond first occurrence: 0 
-Repeated program names beyond first: 3 
-Project types:
-
-Coordinated Entry Access Point                     Day Center 
-                             5                             33 
-             Emergency Shelter                          Other 
-                            79                              2 
-      Perm. Supportive Housing               Rapid Re-Housing 
-                           120                             30 
-                    Safe Haven                   Safe Parking 
-                             3                              9 
-         Sanctioned Encampment         Severe Weather Shelter 
-                             1                              8 
-            Subsidized Housing             Tiny House Village 
-                            37                             22 
-          Transitional Housing 
-                            47 
-Subregions:
-
-      East King County      North King County          Pierce County 
-                    48                     13                      1 
-         Seattle Metro      Snoqualmie Valley South East King County 
-                   256                      5                      3 
-     South King County   Urban Unincorporated 
-                    69                      1 
-
-DATASET: Unauthorized_Encampment_Reports_20261208.csv 
-Rows: 326083 Columns: 19 
-                                 Column Missing Percent
-                 Service Request Number       0    0.00
-                           Created Date       0    0.00
-                       Method Received        0    0.00
-                                 Status       0    0.00
-                               Location     149    0.05
-                                X_Value       0    0.00
-                                Y_Value       0    0.00
-                               Latitude     507    0.16
-                              Longitude     507    0.16
-                     Latitude/Longitude     507    0.16
-                               ZIP Code    8294    2.54
-                       Council District     751    0.23
-                        Police Precinct     653    0.20
-               Community Reporting Area   64167   19.68
-              Are there people present?   85757   26.30
- Are there tents, structures, or tarps?   86913   26.65
-     Are there RVs/cars/misc. vehicles?   86965   26.67
-     Is the encampment blocking access?   89661   27.50
-              Is there trash or debris?   89166   27.34
-Exact duplicate rows beyond first occurrence: 0 
-Repeated nonmissing Service Request Number beyond first: 0 
-Date field Created Date : 2018-04-02 to 2026-12-07 ; unparsed: 0 
-
-Values of Council District 
-
-    1     2     3     4     5     6     7  &lt;NA&gt; 
-32589 39911 61602 26658 42655 68638 53279   751 
-
-Values of Status 
-
-                 Canceled                    Closed       Closed as Duplicate 
-                       32                    294173                       252 
-       Duplicate (Closed)                      Open                  Reported 
-                    13463                      9013                      9130 
-Transferred to Other Dept 
-                       20 
-Coordinate Latitude : valid 325576 ; zeros 0 ; range 47.45654455 to 47.77776908 
-Coordinate Longitude : valid 325576 ; zeros 0 ; range -122.43577045 to -122.22149382 
-Coordinate X_Value : valid 326083 ; zeros 379 ; range 0 to 1297171.26986939 
-Coordinate Y_Value : valid 326083 ; zeros 379 ; range 0 to 287500.401937683 </code></pre>
 </div>
 </div>
 </section>
-<section id="setup-verification" class="level2">
-<h2 class="anchored" data-anchor-id="setup-verification">Setup verification</h2>
-<p>The report uses base R for CSV inspection plus <strong>knitr</strong> and <strong>rmarkdown</strong> for Quarto’s R execution. No additional data packages are required for Sprint 1. The common analysis packages readr, dplyr, and ggplot2 are checked for later use.</p>
+</section>
+<section id="preliminary-results" class="level2">
+<h2 class="anchored" data-anchor-id="preliminary-results">Preliminary results</h2>
+<section id="each-zips-share-of-requests-and-listed-programs" class="level3">
+<h3 class="anchored" data-anchor-id="each-zips-share-of-requests-and-listed-programs">Each ZIP’s share of requests and listed programs</h3>
+<p>Divide each ZIP’s count by the total for that measure. These percentages show how the two distributions are allocated across ZIPs; they are not per-person rates or request-to-capacity ratios. Denominators are 76,027 retained requests and 50 listed emergency shelter programs. Display percentages rounded to two decimals; unrounded shares sum to 100% for each measure.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;check-setup.R&quot;</span>, <span class="at">echo =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-&gt; cat(R.version.string, &quot;\n&quot;)
-R version 4.6.1 (2026-06-24 ucrt) 
-
-&gt; for (p in c(&quot;knitr&quot;, &quot;rmarkdown&quot;, &quot;readr&quot;, &quot;dplyr&quot;, 
-+     &quot;ggplot2&quot;)) {
-+     available &lt;- requireNamespace(p, quietly = TRUE)
-+     cat(p, availab .... [TRUNCATED] 
-knitr TRUE 1.52 
-rmarkdown TRUE 2.32 
-readr TRUE 2.2.0 
-dplyr TRUE 1.2.1 
-ggplot2 TRUE 4.0.3 </code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>zip_results <span class="ot">&lt;-</span> zip_data <span class="sc">%&gt;%</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">request_share_pct =</span> <span class="dv">100</span> <span class="sc">*</span> retained_requests_2025 <span class="sc">/</span> <span class="fu">sum</span>(retained_requests_2025),</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">program_share_pct =</span> <span class="dv">100</span> <span class="sc">*</span> listed_emergency_shelter_programs <span class="sc">/</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>      <span class="fu">sum</span>(listed_emergency_shelter_programs),</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">program_group =</span> <span class="fu">if_else</span>(listed_emergency_shelter_programs <span class="sc">==</span> <span class="dv">0</span>,</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;Zero listed programs&quot;</span>, <span class="st">&quot;At least one listed program&quot;</span>)</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">abs</span>(<span class="fu">sum</span>(zip_results<span class="sc">$</span>request_share_pct) <span class="sc">-</span> <span class="dv">100</span>) <span class="sc">&lt;</span> <span class="fl">1e-8</span>,</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">abs</span>(<span class="fu">sum</span>(zip_results<span class="sc">$</span>program_share_pct) <span class="sc">-</span> <span class="dv">100</span>) <span class="sc">&lt;</span> <span class="fl">1e-8</span>)</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(zip_results, <span class="fu">file.path</span>(analysis_dir, <span class="st">&quot;zip-results.csv&quot;</span>))</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(zip_results <span class="sc">%&gt;%</span> <span class="fu">select</span>(zip, listed_emergency_shelter_programs,</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>  retained_requests_2025, request_share_pct, program_share_pct), <span class="at">digits =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 6%">
+<col style="width: 34%">
+<col style="width: 23%">
+<col style="width: 18%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">zip</th>
+<th style="text-align: right;">listed_emergency_shelter_programs</th>
+<th style="text-align: right;">retained_requests_2025</th>
+<th style="text-align: right;">request_share_pct</th>
+<th style="text-align: right;">program_share_pct</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">98101</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1693</td>
+<td style="text-align: right;">2.23</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">98102</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6493</td>
+<td style="text-align: right;">8.54</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">98103</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4853</td>
+<td style="text-align: right;">6.38</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">98104</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">3894</td>
+<td style="text-align: right;">5.12</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">98105</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2073</td>
+<td style="text-align: right;">2.73</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">98106</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2184</td>
+<td style="text-align: right;">2.87</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">98107</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">10074</td>
+<td style="text-align: right;">13.25</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">98108</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2264</td>
+<td style="text-align: right;">2.98</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">98109</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3801</td>
+<td style="text-align: right;">5.00</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">98112</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2370</td>
+<td style="text-align: right;">3.12</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">98115</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2519</td>
+<td style="text-align: right;">3.31</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">98116</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">419</td>
+<td style="text-align: right;">0.55</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">98117</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1461</td>
+<td style="text-align: right;">1.92</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">98118</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1527</td>
+<td style="text-align: right;">2.01</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">98119</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1499</td>
+<td style="text-align: right;">1.97</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">98121</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3667</td>
+<td style="text-align: right;">4.82</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">98122</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5865</td>
+<td style="text-align: right;">7.71</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">98125</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4187</td>
+<td style="text-align: right;">5.51</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">98126</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1849</td>
+<td style="text-align: right;">2.43</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">98133</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2956</td>
+<td style="text-align: right;">3.89</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">98134</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1996</td>
+<td style="text-align: right;">2.63</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">98136</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">320</td>
+<td style="text-align: right;">0.42</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">98144</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">7276</td>
+<td style="text-align: right;">9.57</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">98146</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">98177</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">303</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">98178</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">0.03</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">98195</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">98199</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">436</td>
+<td style="text-align: right;">0.57</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
-<p>R 4.6.1 and Quarto 1.10.18 were found on this computer. Rscript and Quarto were not on the shell PATH. The verified executables are:</p>
-<ul>
-<li><code>C:/Program Files/R/R-4.6.1/bin/Rscript.exe</code></li>
-<li><code>C:/Program Files/RStudio/resources/app/bin/quarto/bin/quarto.exe</code></li>
-</ul>
-<p>The inherited environment uses <code>C.UTF-8</code>, which produces R startup locale warnings on this Windows installation. For the verification render, <code>LC_ALL</code>, <code>LANG</code>, and <code>LC_CTYPE</code> are set to <code>English_United States.utf8</code> in the rendering process, and <code>QUARTO_R</code> points to the installed R bin directory. These process-local settings do not change the machine configuration. UTF-8 BOM handling is explicit at import. The bundled <code>.cmd</code> launcher failed with a path containing spaces; using <code>quarto.exe</code> resolved that problem. The sandbox blocked spawning R, so the successful verification render ran outside the sandbox.</p>
-<p>To render from this project directory in PowerShell:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="va">$env</span><span class="op">:</span><span class="va">LC_ALL</span> <span class="op">=</span> <span class="st">&#39;English_United States.utf8&#39;</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="va">$env</span><span class="op">:</span><span class="va">LANG</span> <span class="op">=</span> <span class="st">&#39;English_United States.utf8&#39;</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="va">$env</span><span class="op">:</span><span class="va">LC_CTYPE</span> <span class="op">=</span> <span class="st">&#39;English_United States.utf8&#39;</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="va">$env</span><span class="op">:</span><span class="va">QUARTO_R</span> <span class="op">=</span> <span class="st">&#39;C:/Program Files/R/R-4.6.1/bin&#39;</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="st">&#39;C:/Program Files/RStudio/resources/app/bin/quarto/bin/quarto.exe&#39;</span> render report<span class="op">.</span><span class="fu">qmd</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>HTML uses embedded resources, a table of contents, and visible code. The rendered <code>report.html</code> is the Sprint 1 deliverable. The next step is the group’s choice of research question; substantive analysis is intentionally pending.</p>
+</section>
+<section id="zips-with-the-highest-request-counts" class="level3">
+<h3 class="anchored" data-anchor-id="zips-with-the-highest-request-counts">ZIPs with the highest request counts</h3>
+<p>Rank ZIPs by retained service requests, keeping all ties at the fifth-place cutoff. This identifies the largest contributors to report volume without assuming those ZIPs have the highest encampment prevalence.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>top_requests <span class="ot">&lt;-</span> zip_results <span class="sc">%&gt;%</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_max</span>(retained_requests_2025, <span class="at">n =</span> <span class="dv">5</span>, <span class="at">with_ties =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(retained_requests_2025), zip) <span class="sc">%&gt;%</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(zip, retained_requests_2025, request_share_pct, listed_emergency_shelter_programs)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(top_requests, <span class="at">digits =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 28%">
+<col style="width: 22%">
+<col style="width: 41%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">zip</th>
+<th style="text-align: right;">retained_requests_2025</th>
+<th style="text-align: right;">request_share_pct</th>
+<th style="text-align: right;">listed_emergency_shelter_programs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">98107</td>
+<td style="text-align: right;">10074</td>
+<td style="text-align: right;">13.25</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">98144</td>
+<td style="text-align: right;">7276</td>
+<td style="text-align: right;">9.57</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">98102</td>
+<td style="text-align: right;">6493</td>
+<td style="text-align: right;">8.54</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">98122</td>
+<td style="text-align: right;">5865</td>
+<td style="text-align: right;">7.71</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">98103</td>
+<td style="text-align: right;">4853</td>
+<td style="text-align: right;">6.38</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>ZIP 98107 has the largest retained request count (10,074; 13.25% of the total), followed by 98144 (7,276; 9.57%), 98102 (6,493; 8.54%), 98122 (5,865; 7.71%) and 98103 (4,853; 6.38%). Together these five ZIPs account for 45.46% of retained requests. The two zero-listing ZIPs among them are 98107 and 98102; the zero describes the filtered directory, not the absence of all emergency shelter programs.</p>
+</section>
+<section id="zips-with-the-most-listed-emergency-shelter-programs" class="level3">
+<h3 class="anchored" data-anchor-id="zips-with-the-most-listed-emergency-shelter-programs">ZIPs with the most listed emergency shelter programs</h3>
+<p>Rank separately by listed program count. Keep all ties at the fifth-place cutoff so equal-count ZIPs are not arbitrarily omitted.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>top_programs <span class="ot">&lt;-</span> zip_results <span class="sc">%&gt;%</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_max</span>(listed_emergency_shelter_programs, <span class="at">n =</span> <span class="dv">5</span>, <span class="at">with_ties =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(listed_emergency_shelter_programs), zip) <span class="sc">%&gt;%</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(zip, listed_emergency_shelter_programs, program_share_pct, retained_requests_2025)</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(top_programs, <span class="at">digits =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 41%">
+<col style="width: 22%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">zip</th>
+<th style="text-align: right;">listed_emergency_shelter_programs</th>
+<th style="text-align: right;">program_share_pct</th>
+<th style="text-align: right;">retained_requests_2025</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">98104</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">3894</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">98121</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">3667</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">98101</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">1693</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">98109</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">3801</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">98118</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">1527</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">98122</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">5865</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">98133</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2956</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">98134</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">1996</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">98144</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">7276</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>ZIP 98104 has the most listed emergency shelter programs (11, or 22% of all 50 listings), followed by 98121 (6; 12%) and 98101 (5; 10%). Six ZIPs tie at four listed programs each: 98109, 98118, 98122, 98133, 98134 and 98144. This tie is why the table contains nine ZIPs rather than exactly five. The highest program-count ZIP, 98104, accounts for 5.12% of requests, so the two measures do not have the same ZIP distribution.</p>
+</section>
+<section id="requests-in-zips-with-zero-versus-at-least-one-listed-program" class="level3">
+<h3 class="anchored" data-anchor-id="requests-in-zips-with-zero-versus-at-least-one-listed-program">Requests in ZIPs with zero versus at least one listed program</h3>
+<p>The group total shows where the retained requests were allocated, but the two groups contain different numbers of ZIPs. The <strong>mean</strong> is total requests divided by the number of ZIPs in that group: each ZIP is weighted equally, regardless of population, land area, program count or number of people. It answers how many requests a ZIP in each group receives on average. A ZIP with a large request count increases the sum, and therefore the mean, in proportion to that count.</p>
+<p>The <strong>median</strong> is the middle ZIP’s request count after sorting (the average of the two middle counts for an even group). It describes the center of ZIP-level counts by rank, so increasing an already-high value does not increase the median unless the middle ranks change. Comparing both helps distinguish typical ZIP counts from concentration in a few high-volume ZIPs; neither adjusts for different ZIP populations or represents an average person’s exposure. The min/max and quartiles describe spread without dropping unusual ZIPs.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>group_results <span class="ot">&lt;-</span> zip_results <span class="sc">%&gt;%</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(program_group) <span class="sc">%&gt;%</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">zip_count =</span> <span class="fu">n</span>(),</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">retained_requests =</span> <span class="fu">sum</span>(retained_requests_2025),</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_requests_per_zip =</span> <span class="fu">mean</span>(retained_requests_2025),</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">median_requests_per_zip =</span> <span class="fu">median</span>(retained_requests_2025),</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">min_requests =</span> <span class="fu">min</span>(retained_requests_2025),</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">q1_requests =</span> <span class="fu">quantile</span>(retained_requests_2025, <span class="fl">0.25</span>),</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">q3_requests =</span> <span class="fu">quantile</span>(retained_requests_2025, <span class="fl">0.75</span>),</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">max_requests =</span> <span class="fu">max</span>(retained_requests_2025), <span class="at">.groups =</span> <span class="st">&quot;drop&quot;</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">request_share_pct =</span> <span class="dv">100</span> <span class="sc">*</span> retained_requests <span class="sc">/</span> <span class="fu">sum</span>(retained_requests))</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(group_results, <span class="fu">file.path</span>(analysis_dir, <span class="st">&quot;group-distributions.csv&quot;</span>))</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(group_results <span class="sc">%&gt;%</span> <span class="fu">select</span>(program_group, zip_count, retained_requests,</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>  request_share_pct, mean_requests_per_zip, median_requests_per_zip), <span class="at">digits =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 8%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 18%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">program_group</th>
+<th style="text-align: right;">zip_count</th>
+<th style="text-align: right;">retained_requests</th>
+<th style="text-align: right;">request_share_pct</th>
+<th style="text-align: right;">mean_requests_per_zip</th>
+<th style="text-align: right;">median_requests_per_zip</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">At least one listed program</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">43820</td>
+<td style="text-align: right;">57.64</td>
+<td style="text-align: right;">3370.77</td>
+<td style="text-align: right;">2956</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Zero listed programs</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">32207</td>
+<td style="text-align: right;">42.36</td>
+<td style="text-align: right;">2147.13</td>
+<td style="text-align: right;">1461</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(group_results <span class="sc">%&gt;%</span> <span class="fu">select</span>(program_group, min_requests, q1_requests,</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  q3_requests, max_requests), <span class="at">digits =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 35%">
+<col style="width: 16%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">program_group</th>
+<th style="text-align: right;">min_requests</th>
+<th style="text-align: right;">q1_requests</th>
+<th style="text-align: right;">q3_requests</th>
+<th style="text-align: right;">max_requests</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">At least one listed program</td>
+<td style="text-align: right;">1527</td>
+<td style="text-align: right;">1996.0</td>
+<td style="text-align: right;">3894.0</td>
+<td style="text-align: right;">7276</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Zero listed programs</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">311.5</td>
+<td style="text-align: right;">2391.5</td>
+<td style="text-align: right;">10074</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The 15 ZIPs with zero listed programs account for 32,207 requests (42.36%); their mean is 2,147.13 requests per ZIP and their median is 1,461. The 13 ZIPs with at least one listed program account for 43,820 requests (57.64%); their mean is 3,370.77 and their median is 2,956. Thus both the ZIP-weighted mean and median are higher in the group with a listing, even though that group has fewer ZIPs. This is a descriptive comparison of ZIP groups, not evidence that listing a program increases requests.</p>
+<p>The zero-listing group’s middle half runs from 311.5 to 2,391.5 requests, with a range of 12-10,074; the positive-listing group’s middle half runs from 1,996 to 3,894, with a range of 1,527-7,276. Quartiles use R’s default interpolation, so they need not be whole-number observed counts. In the zero-listing group, 98107 alone contributes 10,074 requests to the mean’s numerator, whereas its magnitude does not determine the median’s middle rank. The large spread and overlapping ranges show why a single group total or average is insufficient.</p>
+</section>
+<section id="exploratory-scatterplot" class="level3">
+<h3 class="anchored" data-anchor-id="exploratory-scatterplot">Exploratory scatterplot</h3>
+<p>Each point represents one ZIP. Count axes retain their original scales and points are not jittered. Many ZIPs share x = 0; a few similar y-values overlap, so the full ZIP results table remains important. Labels mark selected high-count or extreme points for discussion, not exclusions. No correlation coefficient or model is needed for this preliminary visual description.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>label_zips <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;98107&quot;</span>, <span class="st">&quot;98144&quot;</span>, <span class="st">&quot;98102&quot;</span>, <span class="st">&quot;98104&quot;</span>, <span class="st">&quot;98121&quot;</span>, <span class="st">&quot;98101&quot;</span>, <span class="st">&quot;98195&quot;</span>)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>draft_scatter <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(zip_results,</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">aes</span>(<span class="at">x =</span> listed_emergency_shelter_programs, <span class="at">y =</span> retained_requests_2025)) <span class="sc">+</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">2.5</span>, <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="at">data =</span> <span class="fu">filter</span>(zip_results, zip <span class="sc">%in%</span> label_zips),</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">label =</span> zip), <span class="at">nudge_x =</span> <span class="fl">0.2</span>, <span class="at">hjust =</span> <span class="dv">0</span>, <span class="at">size =</span> <span class="fl">3.2</span>) <span class="sc">+</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">11</span>, <span class="at">limits =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.3</span>, <span class="fl">12.5</span>)) <span class="sc">+</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_comma</span>()) <span class="sc">+</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Exploratory: listed shelter programs and retained requests&quot;</span>,</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Listed emergency shelter programs (directory date unknown)&quot;</span>,</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;Retained encampment service requests, 2025&quot;</span>) <span class="sc">+</span></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">11</span>)</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>draft_scatter</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img role="img" src="data:image/png;base64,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" class="img-fluid figure-img" width="864"></p>
+<figcaption>Exploratory Sprint 3 plot: 28 ZIPs. Shelter snapshot date is unknown; requests are retained records from 2025. A zero means no matching listed program in the filtered directory.</figcaption>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="fu">file.path</span>(analysis_dir, <span class="st">&quot;exploratory-scatter.png&quot;</span>), draft_scatter,</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">width =</span> <span class="dv">9</span>, <span class="at">height =</span> <span class="dv">6</span>, <span class="at">dpi =</span> <span class="dv">150</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+</section>
+<section id="interpretation-and-limitations" class="level2">
+<h2 class="anchored" data-anchor-id="interpretation-and-limitations">Interpretation and limitations</h2>
+<p>The inspected scatterplot does not show a strong, steadily increasing or decreasing relationship across the full program-count range. ZIPs with listings have higher average and middle request counts than zero-listing ZIPs, but the points are widely scattered rather than following a clear line. At four listed programs, requests range from 1,527 (98118) to 7,276 (98144). At zero listings, they range from 12 to 10,074. A program count alone does not describe where a ZIP falls within these broad request distributions.</p>
+<p>ZIP 98107 stands out vertically at (0, 10,074), and 98102 is another high point at (0, 6,493). ZIP 98144 has unusually high requests within the four-program column at (4, 7,276). ZIP 98104 stands apart horizontally at (11, 3,894): its much larger listed-program count does not coincide with the largest request count. ZIP 98101 has five listed programs but only 1,693 requests, further illustrating the lack of a simple ordering. At the bottom-left, 98146 and 98195 overlap exactly at (0, 12), while 98178 is close by at (0, 24). Only one of the tied points is labeled to avoid duplicate text; both rows and both points remain in the data.</p>
+<p>These unusual values agree with the regenerated source-record summaries. There is no demonstrated error justifying removal, so all 28 ZIPs are retained. This verification confirms the computations, not the truth or completeness of the underlying reports and listings. No points were dropped to produce a clearer trend, and no statistical model or correlation is asserted.</p>
+<p>The relationship <strong>cannot establish whether shelters cause changes in encampments</strong>. Program placement may respond to existing need, and reporting behavior and land use may influence counts. ZIPs differ in size and population; raw counts do not compare equal areas or populations. No population, land-area, bed-capacity, occupancy or reporting-propensity denominator is available here. The aggregate comparison cannot show whether people at reported sites use nearby programs or whether the locations refer to the same people.</p>
+<p>The directory’s unknown snapshot date prevents alignment with 2025. Its coverage may be incomplete: a directory zero does not establish absence of shelters. Distinct program names/funding components at shared locations may overlap, and addresses may refer to offices. The supplied emergency classification does not independently verify overnight operation. Requests can repeat the same encampment after explicit duplicate statuses are excluded. The fixed ZIP scope is not exact municipal clipping, and some ZIPs cross Seattle’s boundaries. All these limitations constrain interpretation of the apparent relationship.</p>
+<section id="remaining-follow-up-and-next-sprint" class="level3">
+<h3 class="anchored" data-anchor-id="remaining-follow-up-and-next-sprint">Remaining follow-up and next sprint</h3>
+<p>Gio needs to provide the shelter source, public download link and snapshot date; clarify overlapping William Booth/Otto’s Place listings, the KentHope address, generic Shell entries, and city/ZIP-only addresses; and confirm the directory’s program/site definitions and overnight classification. Provenance is unresolved, not filled in from assumptions.</p>
+<p>Sprint 4 will polish the request-count bar chart, listed-program-count bar chart, and scatterplot planned in <code>analysis-plan.md</code>. Individual Group Work Descriptions are left for each teammate to write from their actual contributions.</p>
+</section>
+</section>
+<section id="reproducing-this-report" class="level2">
+<h2 class="anchored" data-anchor-id="reproducing-this-report">Reproducing this report</h2>
+<p>Render from the project directory with the working Windows setup:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="va">$env</span><span class="op">:</span><span class="va">LC_ALL</span> <span class="op">=</span> <span class="st">&#39;English_United States.utf8&#39;</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="va">$env</span><span class="op">:</span><span class="va">LANG</span> <span class="op">=</span> <span class="st">&#39;English_United States.utf8&#39;</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="va">$env</span><span class="op">:</span><span class="va">LC_CTYPE</span> <span class="op">=</span> <span class="st">&#39;English_United States.utf8&#39;</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="va">$env</span><span class="op">:</span><span class="va">QUARTO_R</span> <span class="op">=</span> <span class="st">&#39;C:/Program Files/R/R-4.6.1/bin&#39;</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="op">&amp;</span> <span class="st">&#39;C:/Program Files/RStudio/resources/app/bin/quarto/bin/quarto.exe&#39;</span> render report<span class="op">.</span><span class="fu">qmd</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The report reruns preparation before analysis, validates every saved comparison field, saves numeric results and an exploratory PNG in <code>data/processed/sprint3/</code>, and embeds the plot and styling resources in its HTML. The archived Sprint 1 source/HTML remain separate linked files. Rerunning preparation updates its integrity/session logs for the current report files; those metadata changes are expected and do not imply changes to the retained records.</p>
 </section>
 
 </main>

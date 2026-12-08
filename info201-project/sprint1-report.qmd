@@ -1,0 +1,151 @@
+---
+title: "INFO 201 — Sprint 1: Data and Setup Audit"
+format:
+  html:
+    embed-resources: true
+    toc: true
+    code-fold: false
+    code-overflow: wrap
+execute:
+  echo: true
+  warning: true
+  message: true
+---
+
+## Scope
+
+Sprint 1 only. The group selected **homeless shelters and encampment reports**.
+The park bench CSV remains unchanged and is outside the selected comparison.
+No research question, hypothesis, substantive analysis, or causal claim has been chosen.
+All checks below use the local CSVs; no source documentation was supplied to verify
+collection methods, completeness, geographic definitions, or field definitions.
+
+## Dataset inventory and row meaning
+
+| File | Data rows | Columns | Row meaning |
+|---|---:|---:|---|
+| `homeless_shelters.csv` | 396 | 14 | Confirmed: a row has a program name, agency, project type, address, and service attributes. Interpretation: a listed program/service entry, which may share a provider or site with other entries. It is not necessarily a distinct building or an emergency shelter. |
+| `Unauthorized_Encampment_Reports_20261208.csv` | 326,083 | 19 | Confirmed: each row has a distinct nonmissing service request number and a created date. Interpretation: an encampment-related service request/report, not a unique encampment, person, or verified incident. Different requests may concern the same site. |
+
+The shelter file begins with a one-line `Table 1` preamble; the second line is the
+header and is not a data row. Both selected datasets individually exceed the
+five-variable requirement: 14 and 19 columns, or **33 columns across the two files**.
+Their names are distinct. This meets the numeric requirement, but column count
+alone does not establish that a proposed comparison is valid.
+
+### Shelter column names
+
+`Program Name`, `Agency`, `Project Type`, `Address`, `Subregion`, `Eligibility`,
+`Gender Served`, `Access`, `Unit Number`, `Length of Stay`, `Sobriety Policies`,
+`Partners Allowed`, `Services`, `Amenities`.
+
+### Encampment report column names
+
+`Service Request Number`, `Created Date`, `Method Received ` (includes a trailing
+space in the source header), `Status`, `Location`, `X_Value`, `Y_Value`, `Latitude`,
+`Longitude`, `Latitude/Longitude`, `ZIP Code`, `Council District`, `Police Precinct`,
+`Community Reporting Area`, `Are there people present?`,
+`Are there tents, structures, or tarps?`, `Are there RVs/cars/misc. vehicles?`,
+`Is the encampment blocking access?`, `Is there trash or debris?`.
+
+## Date coverage
+
+The encampment file's `Created Date` spans **2018-04-02 through 2026-12-07**.
+All 326,083 values parse as US month/day/year dates. Coverage here uses the
+calendar date portion of the timestamps; timezone information is not supplied.
+The filename's `20261208` suffix is not itself a record date or proof of the
+export's collection method. The range does not establish uninterrupted reporting.
+
+The shelter file has **no date field**. Its snapshot date, operating dates, and
+historical coverage are unknown. `Length of Stay` describes a program attribute,
+not an observation date. A historical year-by-year comparison of shelter supply
+against reports is not supported by these files alone.
+
+## Missing values and potential duplicates
+
+The reproducible audit below lists missing counts and percentages for **every
+column**. Missing means an empty cell, whitespace-only value, or literal `NA`;
+this does not automatically classify other textual placeholders or zero values
+as missing. No rows are removed or imputed. Import preserves headers and reads
+values as text so IDs and ZIP codes retain their original form.
+
+- **Shelters:** `Partners Allowed` is missing in 280 rows (70.71%), `Amenities`
+  in 269 (67.93%), `Access` in 211 (53.28%), `Sobriety Policies` in 190 (47.98%),
+  `Length of Stay` in 100 (25.25%), `Services` in 56 (14.14%), and `Unit Number`
+  in 36 (9.09%). The other seven fields have no missing cells by this definition.
+  There are zero exact duplicate rows and three repeated program-name occurrences
+  beyond the first. Repeated names are candidates for review, not confirmed errors;
+  a program may have multiple entries. There is no explicit unique program ID.
+- **Encampment reports:** zero exact duplicate rows and zero repeated request
+  numbers. Nevertheless, status values include **13,463 `Duplicate (Closed)`** and
+  **252 `Closed as Duplicate`** records. These 13,715 reports should not be treated
+  as distinct encampments. The five condition questions are missing in roughly
+  26–28% of rows; missing responses must not become “No.” `Community Reporting
+  Area` is missing in 64,167 rows (19.68%), ZIP code in 8,294 (2.54%), and latitude
+  and longitude in 507 each (0.16%). `X_Value` and `Y_Value` each contain 379 zeros,
+  which are potential location placeholders despite having no empty cells.
+
+## Potential comparison fields and limitations
+
+| Shelter fields | Encampment fields | Possible use and prerequisites |
+|---|---|---|
+| `Address`, `Subregion` | `Location`, `ZIP Code`, `Council District`, `Community Reporting Area`, `Latitude`, `Longitude` | Geographic comparison after defining a shared area. Shelter addresses would need validation and geocoding or carefully checked ZIP extraction; some may contain only a city/ZIP. Shelter subregions do not directly equal report council districts or reporting areas. |
+| `Project Type`, `Services`, `Eligibility`, `Gender Served` | Condition questions, `Status`, `Method Received ` | Describe program types and reported site conditions within matched areas. These are different concepts and have no direct row-level join key. Validate categories and multi-value fields first. |
+| `Unit Number` | `Service Request Number` (for report counts) | A possible area-level supply/report-volume comparison only after confirming what “Unit Number” measures. It must not be assumed to be beds, available capacity, or a count of people. Report counts reflect reporting activity rather than a population count. |
+
+The shelter directory includes permanent supportive housing, rapid re-housing,
+day centers, and other project types as well as emergency shelters. It includes
+areas outside Seattle (including one Pierce County entry); a shared geographic
+scope must be chosen. Encampment records also span several years while shelter
+timing is unknown. Raw report totals cannot establish need, prevalence, causation,
+or service effectiveness. No merge or comparative analysis has been performed.
+
+## Reproducible data audit
+
+The helper script performs only inventory and data-quality checks. Its executed
+code and full results appear below; it leaves the CSVs untouched. Identifier checks
+count occurrences beyond the first nonmissing value. Exact duplicate checks use
+all imported columns. Category and coordinate summaries diagnose comparability.
+
+```{r}
+source("sprint1-audit.R", echo = TRUE)
+```
+
+## Setup verification
+
+The report uses base R for CSV inspection plus **knitr** and **rmarkdown** for
+Quarto's R execution. No additional data packages are required for Sprint 1.
+The common analysis packages readr, dplyr, and ggplot2 are checked for later use.
+
+```{r}
+source("check-setup.R", echo = TRUE)
+```
+
+R 4.6.1 and Quarto 1.10.18 were found on this computer. Rscript and Quarto were
+not on the shell PATH. The verified executables are:
+
+- `C:/Program Files/R/R-4.6.1/bin/Rscript.exe`
+- `C:/Program Files/RStudio/resources/app/bin/quarto/bin/quarto.exe`
+
+The inherited environment uses `C.UTF-8`, which produces R startup locale warnings
+on this Windows installation. For the verification render, `LC_ALL`, `LANG`, and
+`LC_CTYPE` are set to `English_United States.utf8` in the rendering process, and
+`QUARTO_R` points to the installed R bin directory. These process-local settings
+do not change the machine configuration. UTF-8 BOM handling is explicit at import.
+The bundled `.cmd` launcher failed with a path containing spaces; using
+`quarto.exe` resolved that problem. The sandbox blocked spawning R, so the
+successful verification render ran outside the sandbox.
+
+To render from this project directory in PowerShell:
+
+```powershell
+$env:LC_ALL = 'English_United States.utf8'
+$env:LANG = 'English_United States.utf8'
+$env:LC_CTYPE = 'English_United States.utf8'
+$env:QUARTO_R = 'C:/Program Files/R/R-4.6.1/bin'
+& 'C:/Program Files/RStudio/resources/app/bin/quarto/bin/quarto.exe' render report.qmd
+```
+
+HTML uses embedded resources, a table of contents, and visible code. The rendered
+`report.html` is the Sprint 1 deliverable. The next step is the group's choice of
+research question; substantive analysis is intentionally pending.

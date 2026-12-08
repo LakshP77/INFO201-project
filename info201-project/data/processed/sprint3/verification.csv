@@ -1,0 +1,6 @@
+check,passed
+Saved and regenerated tables agree in every field,TRUE
+Exactly 28 rows,TRUE
+One row per ZIP,TRUE
+50 listed emergency shelter programs,TRUE
+"76,027 retained service requests",TRUE
