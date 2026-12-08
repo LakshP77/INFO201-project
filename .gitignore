@@ -1,0 +1,37 @@
+# R session state, history, and IDE metadata
+.Rhistory
+.RData
+.RDataTmp
+.Ruserdata
+.Rproj.user/
+Rplots.pdf
+
+# Quarto and R Markdown generated output and caches
+.quarto/
+_site/
+*_cache/
+*_files/
+*.knit.md
+*.utf8.md
+
+# Local R dependency libraries (keep renv.lock and activation scripts)
+renv/library/
+renv/staging/
+renv/local/
+packrat/lib/
+packrat/src/
+
+# Local credentials and environment overrides
+.Renviron
+.env
+.env.*
+!.env.example
+
+# Operating system and editor temporary files
+.DS_Store
+Thumbs.db
+Desktop.ini
+~$*
+*.swp
+*.swo
+*~
