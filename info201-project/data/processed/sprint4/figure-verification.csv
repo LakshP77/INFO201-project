@@ -1,0 +1,10 @@
+check,passed
+Three figures across two chart types,TRUE
+28 ZIP rows in each bar chart,TRUE
+Identical ZIP order in both bars,TRUE
+All 28 scatter points retained,TRUE
+All 15 program zeros labeled,TRUE
+Every bar label matches its computed count,TRUE
+Scatter labels use actual ZIP coordinates,TRUE
+"98107 annotation matches 10,074 requests",TRUE
+98104 annotation matches 11 programs,TRUE

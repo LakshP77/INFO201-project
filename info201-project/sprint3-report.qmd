@@ -1,0 +1,390 @@
+---
+title: "Listed Emergency Shelter Programs and Encampment Service Requests"
+subtitle: "INFO 201 - Sprint 3 preliminary report"
+format:
+  html:
+    embed-resources: true
+    toc: true
+    code-fold: false
+    code-overflow: wrap
+execute:
+  echo: true
+  warning: true
+  message: false
+---
+
+## Research question
+
+**How does the number of listed emergency shelter programs relate to the number
+of encampment service requests across Seattle ZIP codes?**
+
+This descriptive study compares ZIP-level counts from a local program directory
+with retained service requests dated in 2025. It does not measure shelter beds,
+people experiencing homelessness, or distinct encampments. The plot below is
+exploratory; Sprint 4 will polish the three planned final figures.
+
+The original Sprint 1 audit is preserved as [Quarto source](sprint1-report.qmd)
+and [rendered HTML](sprint1-report.html). The [Sprint 2 analysis plan](analysis-plan.md)
+documents the filtering decisions, geographic references and unresolved provenance.
+
+## Data description
+
+`homeless_shelters.csv` has 396 program/service entries and 14 columns. The first
+line is a `Table 1` preamble. A row is a directory listing, which may describe a
+program component rather than a unique building. We use exact `Emergency Shelter`
+classification as a proxy for overnight emergency programs. Hours and current
+operation have not been independently verified. Day centers and all other types
+are excluded. `Unit Number` is not used as capacity or in the program counts.
+
+`Unauthorized_Encampment_Reports_20261208.csv` has 326,083 service request records
+and 19 columns. The analysis retains calendar year 2025, excludes two explicit
+duplicate status categories, and applies the Sprint 2 ZIP rules. Remaining
+requests may still describe the same encampment or repeated conditions at a site.
+
+**Source follow-up for Gio:** the shelter publisher/dataset title, original public
+download link and snapshot date remain unavailable in the project documentation.
+The directory has no date field. We cannot establish that these programs operated
+during 2025, that its listings are complete, or that directory addresses always
+identify service locations rather than offices.
+
+## Preparation and verification
+
+### Packages and output location
+
+Load packages once in this report. readr preserves ZIPs as text, dplyr performs
+ZIP-level summaries, and ggplot2 creates the exploratory figure. knitr formats
+tables without changing their underlying numeric values.
+
+```{r}
+#| label: setup
+library(readr)
+library(dplyr)
+library(ggplot2)
+analysis_dir <- "data/processed/sprint3"
+dir.create(analysis_dir, recursive = TRUE, showWarnings = FALSE)
+```
+
+### Re-run the existing preparation
+
+Read the saved Sprint 2 comparison before rerunning the original script. Run the
+script in a separate R process so its intermediate objects do not replace this
+report's analysis objects. It reuses all reviewed filtering logic and writes a
+preparation log. The preparation script's own package setup runs in that separate
+process. No raw CSVs are changed.
+
+```{r}
+#| label: rerun-preparation
+comparison_path <- "data/processed/sprint2/zip-comparison.csv"
+previous_comparison <- read_csv(comparison_path,
+  col_types = cols(zip = col_character()), show_col_types = FALSE) %>% arrange(zip)
+preparation_log <- file.path(analysis_dir, "preparation-rerun.log")
+preparation_status <- system2(file.path(R.home("bin"), "Rscript.exe"),
+  args = "prepare-sprint2.R", stdout = preparation_log, stderr = preparation_log)
+stopifnot(preparation_status == 0)
+zip_data <- read_csv(comparison_path,
+  col_types = cols(zip = col_character()), show_col_types = FALSE) %>% arrange(zip)
+```
+
+### Compare the saved and regenerated results
+
+Matching totals alone could hide changes between ZIPs, so compare the entire saved
+and regenerated tables as well as totals. Unique ZIPs ensure the unit of analysis
+is one ZIP, rather than a shelter-request pair. Stop the render if any check fails.
+
+```{r}
+#| label: verify-comparison
+tables_match <- isTRUE(all.equal(previous_comparison, zip_data))
+verification <- tibble(
+  check = c("Saved and regenerated tables agree in every field",
+    "Exactly 28 rows", "One row per ZIP", "50 listed emergency shelter programs",
+    "76,027 retained service requests"),
+  passed = c(tables_match, nrow(zip_data) == 28, n_distinct(zip_data$zip) == nrow(zip_data),
+    sum(zip_data$listed_emergency_shelter_programs) == 50,
+    sum(zip_data$retained_requests_2025) == 76027)
+)
+stopifnot(all(verification$passed))
+write_csv(verification, file.path(analysis_dir, "verification.csv"))
+knitr::kable(verification)
+```
+
+The regenerated table agrees with the saved Sprint 2 comparison: 50 listed
+emergency shelter programs and 76,027 retained service requests across 28 unique
+ZIPs. No numerical or field-level differences were found.
+
+### Filtering and geography
+
+Shelter entries require explicit `Emergency Shelter` type, a Seattle city/state
+address, agreeing `Seattle Metro` subregion, and one unambiguous ZIP within the
+fixed 28-ZIP scope. City/ZIP-only addresses are sufficient at this resolution;
+their precise service sites remain unverified. The 317 non-emergency listings
+and 29 inconsistent/non-Seattle locations are excluded. No program entries were
+removed as confirmed duplicates: distinct named listings at shared sites were
+retained, with potential overlaps flagged for Gio.
+
+Requests require a parseable date in January 1-December 31, 2025, status other than
+`Duplicate (Closed)` or `Closed as Duplicate`, a five-digit ZIP, and membership in
+the same study scope. ZIPs are text throughout. The following table records
+sequential exclusions; each row is excluded at its first failing step.
+
+```{r}
+#| label: filtering-counts
+filtering_counts <- read_csv("data/processed/sprint2/filtering-counts.csv",
+  show_col_types = FALSE)
+knitr::kable(filtering_counts)
+```
+
+The existing preparation separately aggregates programs and requests before a
+one-to-one full join on ZIP; joining individual records would multiply counts.
+Fifteen ZIPs have requests without a matching shelter listing. Their zeros mean
+**zero listed emergency shelter programs in this filtered directory**, not that
+no shelters exist there. No shelter-only ZIPs occur.
+
+The scope is the 28 enumerated ZIP regions in the Sprint 2 plan, not exact point
+clipping to Seattle municipal limits. Some ZIPs cross boundaries. Shelter city
+labels/subregions and request ZIPs also offer different geographic evidence.
+The 22 otherwise eligible requests in peripheral ZIP 98155 remain excluded under
+the original scope; this is not proof that all addresses in that ZIP are outside
+Seattle. We preserve these choices rather than redefining geography after seeing
+the relationship.
+
+### Month coverage
+
+All 12 months retain records. Month presence does not establish that all events
+were reported or that reporting systems operated without interruption.
+
+```{r}
+#| label: month-coverage
+months <- read_csv("data/processed/sprint2/monthly-coverage-2025.csv",
+  show_col_types = FALSE)
+stopifnot(nrow(months) == 12, all(months$retained_requests > 0),
+  sum(months$retained_requests) == sum(zip_data$retained_requests_2025))
+knitr::kable(months)
+```
+
+## Preliminary results
+
+### Each ZIP's share of requests and listed programs
+
+Divide each ZIP's count by the total for that measure. These percentages show how
+the two distributions are allocated across ZIPs; they are not per-person rates
+or request-to-capacity ratios. Denominators are 76,027 retained requests and 50
+listed emergency shelter programs. Display percentages rounded to two decimals;
+unrounded shares sum to 100% for each measure.
+
+```{r}
+#| label: zip-shares
+zip_results <- zip_data %>%
+  mutate(
+    request_share_pct = 100 * retained_requests_2025 / sum(retained_requests_2025),
+    program_share_pct = 100 * listed_emergency_shelter_programs /
+      sum(listed_emergency_shelter_programs),
+    program_group = if_else(listed_emergency_shelter_programs == 0,
+      "Zero listed programs", "At least one listed program")
+  )
+stopifnot(abs(sum(zip_results$request_share_pct) - 100) < 1e-8,
+  abs(sum(zip_results$program_share_pct) - 100) < 1e-8)
+write_csv(zip_results, file.path(analysis_dir, "zip-results.csv"))
+knitr::kable(zip_results %>% select(zip, listed_emergency_shelter_programs,
+  retained_requests_2025, request_share_pct, program_share_pct), digits = 2)
+```
+
+### ZIPs with the highest request counts
+
+Rank ZIPs by retained service requests, keeping all ties at the fifth-place cutoff.
+This identifies the largest contributors to report volume without assuming those
+ZIPs have the highest encampment prevalence.
+
+```{r}
+#| label: highest-requests
+top_requests <- zip_results %>%
+  slice_max(retained_requests_2025, n = 5, with_ties = TRUE) %>%
+  arrange(desc(retained_requests_2025), zip) %>%
+  select(zip, retained_requests_2025, request_share_pct, listed_emergency_shelter_programs)
+knitr::kable(top_requests, digits = 2)
+```
+
+ZIP 98107 has the largest retained request count (10,074; 13.25% of the total),
+followed by 98144 (7,276; 9.57%), 98102 (6,493; 8.54%), 98122 (5,865; 7.71%)
+and 98103 (4,853; 6.38%). Together these five ZIPs account for
+`r round(sum(top_requests$request_share_pct), 2)`% of retained requests.
+The two zero-listing ZIPs among them are 98107 and 98102; the zero describes the
+filtered directory, not the absence of all emergency shelter programs.
+
+### ZIPs with the most listed emergency shelter programs
+
+Rank separately by listed program count. Keep all ties at the fifth-place cutoff
+so equal-count ZIPs are not arbitrarily omitted.
+
+```{r}
+#| label: most-programs
+top_programs <- zip_results %>%
+  slice_max(listed_emergency_shelter_programs, n = 5, with_ties = TRUE) %>%
+  arrange(desc(listed_emergency_shelter_programs), zip) %>%
+  select(zip, listed_emergency_shelter_programs, program_share_pct, retained_requests_2025)
+knitr::kable(top_programs, digits = 2)
+```
+
+ZIP 98104 has the most listed emergency shelter programs (11, or 22% of all 50
+listings), followed by 98121 (6; 12%) and 98101 (5; 10%). Six ZIPs tie at four
+listed programs each: 98109, 98118, 98122, 98133, 98134 and 98144. This tie is why
+the table contains nine ZIPs rather than exactly five. The highest program-count
+ZIP, 98104, accounts for 5.12% of requests, so the two measures do not have the
+same ZIP distribution.
+
+### Requests in ZIPs with zero versus at least one listed program
+
+The group total shows where the retained requests were allocated, but the two
+groups contain different numbers of ZIPs. The **mean** is total requests divided
+by the number of ZIPs in that group: each ZIP is weighted equally, regardless of
+population, land area, program count or number of people. It answers how many
+requests a ZIP in each group receives on average. A ZIP with a large request
+count increases the sum, and therefore the mean, in proportion to that count.
+
+The **median** is the middle ZIP's request count after sorting (the average of
+the two middle counts for an even group). It describes the center of ZIP-level
+counts by rank, so increasing an already-high value does not increase the median
+unless the middle ranks change. Comparing both helps distinguish typical ZIP
+counts from concentration in a few high-volume ZIPs; neither adjusts for different
+ZIP populations or represents an average person's exposure. The min/max and
+quartiles describe spread without dropping unusual ZIPs.
+
+```{r}
+#| label: group-distributions
+group_results <- zip_results %>%
+  group_by(program_group) %>%
+  summarize(
+    zip_count = n(),
+    retained_requests = sum(retained_requests_2025),
+    mean_requests_per_zip = mean(retained_requests_2025),
+    median_requests_per_zip = median(retained_requests_2025),
+    min_requests = min(retained_requests_2025),
+    q1_requests = quantile(retained_requests_2025, 0.25),
+    q3_requests = quantile(retained_requests_2025, 0.75),
+    max_requests = max(retained_requests_2025), .groups = "drop"
+  ) %>%
+  mutate(request_share_pct = 100 * retained_requests / sum(retained_requests))
+write_csv(group_results, file.path(analysis_dir, "group-distributions.csv"))
+knitr::kable(group_results %>% select(program_group, zip_count, retained_requests,
+  request_share_pct, mean_requests_per_zip, median_requests_per_zip), digits = 2)
+knitr::kable(group_results %>% select(program_group, min_requests, q1_requests,
+  q3_requests, max_requests), digits = 2)
+```
+
+The 15 ZIPs with zero listed programs account for 32,207 requests (42.36%); their
+mean is 2,147.13 requests per ZIP and their median is 1,461. The 13 ZIPs with at
+least one listed program account for 43,820 requests (57.64%); their mean is
+3,370.77 and their median is 2,956. Thus both the ZIP-weighted mean and median are
+higher in the group with a listing, even though that group has fewer ZIPs.
+This is a descriptive comparison of ZIP groups, not evidence that listing a
+program increases requests.
+
+The zero-listing group's middle half runs from 311.5 to 2,391.5 requests, with a
+range of 12-10,074; the positive-listing group's middle half runs from 1,996 to
+3,894, with a range of 1,527-7,276. Quartiles use R's default interpolation, so
+they need not be whole-number observed counts. In the zero-listing group,
+98107 alone contributes 10,074 requests to the mean's numerator, whereas its
+magnitude does not determine the median's middle rank. The large spread and
+overlapping ranges show why a single group total or average is insufficient.
+
+### Exploratory scatterplot
+
+Each point represents one ZIP. Count axes retain their original scales and points
+are not jittered. Many ZIPs share x = 0; a few similar y-values overlap, so the
+full ZIP results table remains important. Labels mark selected high-count or
+extreme points for discussion, not exclusions. No correlation coefficient or
+model is needed for this preliminary visual description.
+
+```{r}
+#| label: exploratory-scatter
+#| fig-width: 9
+#| fig-height: 6
+#| fig-cap: "Exploratory Sprint 3 plot: 28 ZIPs. Shelter snapshot date is unknown; requests are retained records from 2025. A zero means no matching listed program in the filtered directory."
+label_zips <- c("98107", "98144", "98102", "98104", "98121", "98101", "98195")
+draft_scatter <- ggplot(zip_results,
+  aes(x = listed_emergency_shelter_programs, y = retained_requests_2025)) +
+  geom_point(size = 2.5, alpha = 0.7) +
+  geom_text(data = filter(zip_results, zip %in% label_zips),
+    aes(label = zip), nudge_x = 0.2, hjust = 0, size = 3.2) +
+  scale_x_continuous(breaks = 0:11, limits = c(-0.3, 12.5)) +
+  scale_y_continuous(labels = scales::label_comma()) +
+  labs(title = "Exploratory: listed shelter programs and retained requests",
+    x = "Listed emergency shelter programs (directory date unknown)",
+    y = "Retained encampment service requests, 2025") +
+  theme_minimal(base_size = 11)
+draft_scatter
+ggsave(file.path(analysis_dir, "exploratory-scatter.png"), draft_scatter,
+  width = 9, height = 6, dpi = 150)
+```
+
+## Interpretation and limitations
+
+The inspected scatterplot does not show a strong, steadily increasing or
+decreasing relationship across the full program-count range. ZIPs with listings
+have higher average and middle request counts than zero-listing ZIPs, but the
+points are widely scattered rather than following a clear line. At four listed
+programs, requests range from 1,527 (98118) to 7,276 (98144). At zero listings,
+they range from 12 to 10,074. A program count alone does not describe where a
+ZIP falls within these broad request distributions.
+
+ZIP 98107 stands out vertically at (0, 10,074), and 98102 is another high point at
+(0, 6,493). ZIP 98144 has unusually high requests within the four-program column
+at (4, 7,276). ZIP 98104 stands apart horizontally at (11, 3,894): its much larger
+listed-program count does not coincide with the largest request count. ZIP 98101
+has five listed programs but only 1,693 requests, further illustrating the lack
+of a simple ordering. At the bottom-left, 98146 and 98195 overlap exactly at
+(0, 12), while 98178 is close by at (0, 24). Only one of the tied points is labeled
+to avoid duplicate text; both rows and both points remain in the data.
+
+These unusual values agree with the regenerated source-record summaries. There
+is no demonstrated error justifying removal, so all 28 ZIPs are retained. This
+verification confirms the computations, not the truth or completeness of the
+underlying reports and listings. No points were dropped to produce a clearer
+trend, and no statistical model or correlation is asserted.
+
+The relationship **cannot establish whether shelters cause changes in
+encampments**. Program placement may respond to existing need, and reporting
+behavior and land use may influence counts. ZIPs differ in size and population;
+raw counts do not compare equal areas or populations. No population, land-area,
+bed-capacity, occupancy or reporting-propensity denominator is available here.
+The aggregate comparison cannot show whether people at reported sites use nearby
+programs or whether the locations refer to the same people.
+
+The directory's unknown snapshot date prevents alignment with 2025. Its coverage
+may be incomplete: a directory zero does not establish absence of shelters.
+Distinct program names/funding components at shared locations may overlap, and
+addresses may refer to offices. The supplied emergency classification does not
+independently verify overnight operation. Requests can repeat the same encampment
+after explicit duplicate statuses are excluded. The fixed ZIP scope is not exact
+municipal clipping, and some ZIPs cross Seattle's boundaries. All these limitations
+constrain interpretation of the apparent relationship.
+
+### Remaining follow-up and next sprint
+
+Gio needs to provide the shelter source, public download link and snapshot date;
+clarify overlapping William Booth/Otto's Place listings, the KentHope address,
+generic Shell entries, and city/ZIP-only addresses; and confirm the directory's
+program/site definitions and overnight classification. Provenance is unresolved,
+not filled in from assumptions.
+
+Sprint 4 will polish the request-count bar chart, listed-program-count bar chart,
+and scatterplot planned in `analysis-plan.md`. Individual Group Work Descriptions
+are left for each teammate to write from their actual contributions.
+
+## Reproducing this report
+
+Render from the project directory with the working Windows setup:
+
+```powershell
+$env:LC_ALL = 'English_United States.utf8'
+$env:LANG = 'English_United States.utf8'
+$env:LC_CTYPE = 'English_United States.utf8'
+$env:QUARTO_R = 'C:/Program Files/R/R-4.6.1/bin'
+& 'C:/Program Files/RStudio/resources/app/bin/quarto/bin/quarto.exe' render report.qmd
+```
+
+The report reruns preparation before analysis, validates every saved comparison
+field, saves numeric results and an exploratory PNG in `data/processed/sprint3/`,
+and embeds the plot and styling resources in its HTML. The archived Sprint 1
+source/HTML remain separate linked files. Rerunning preparation updates its
+integrity/session logs for the current report files; those metadata changes are
+expected and do not imply changes to the retained records.

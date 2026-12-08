@@ -1,0 +1,20 @@
+Sprint 4 render verification
+
+PASS: Quarto rendered report.qmd to report.html successfully.
+PASS: HTML contains exactly three figure containers and three embedded PNGs.
+PASS: Two chart types: two horizontal bar charts and one scatterplot.
+PASS: All three images have descriptive, nonempty alt text in the rendered HTML.
+PASS: Plotting code and table of contents are visible/present.
+PASS: No external script or stylesheet resources; figure PNGs use embedded data URIs.
+PASS: Inspected all three exported PNGs and all three PNGs extracted from the HTML.
+PASS: No clipped titles, captions or count labels; selected scatter labels do not overlap.
+NOTE: Two ZIPs intentionally share the exact scatter coordinate (0, 12); all 28 points remain.
+PASS: Both bar charts use identical ZIP ordering, and all 15 program zeros are labeled.
+PASS: Figure labels and annotations reconcile to the computed ZIP counts.
+PASS: Current ZIP results match every column of the verified Sprint 3 results.
+PASS: Archived Sprint 3 Quarto and HTML files match their previously committed Git blobs.
+PASS: Raw CSVs, preparation script and saved Sprint 3 results have no Git content changes.
+
+Remaining for Sprint 5: shelter publisher, original public download link and
+snapshot date; completeness, program-overlap and location/overnight definitions;
+final source citations and report review. Teammates write their own contribution descriptions.
