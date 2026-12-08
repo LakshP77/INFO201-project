@@ -1,0 +1,21 @@
+---
+title: "Gio_Laksh_Chao_Final"
+subtitle: "Homeless Encampments and Park Benches in Seattle"
+author: "Gio Qiao, Laksh Patel, Chao Koh"
+date: today
+format: 
+  html:
+    embed-resources: true
+execute:
+  echo: true
+---
+
+```{r}
+library(tidyverse)
+library(plotly)
+
+encampments <- read.csv("Unauthorized_Encampment_Reports_20261208.csv") |>
+  glimpse()
+shelters <- read.csv("homeless_shelters.csv") |>
+  glimpse()
+```
