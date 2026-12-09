@@ -1,0 +1,6 @@
+PASS: 50 listed programs, 76027 retained requests, 28 unique ZIPs
+PASS: Every ZIP count matches the previously verified comparison
+PASS: Same retained request IDs and shelter name/agency/address records
+PASS: Group sizes and medians match Sprint 3; all 12 months have requests
+PASS: Each chart retains every ZIP; bar ZIP ordering matches; zeros retained
+PASS: Scatter coordinates match the computed counts; raw file hashes unchanged
