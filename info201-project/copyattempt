@@ -302,7 +302,6 @@ of them were absent from the actual lessons.
 
 | Tool or syntax to confirm | What it does here and resource |
 |---|---|
-| `read_lines(n_max = 1)`, `if ... else`, `skip` | Check for the optional preamble and skip only that line. [readr](https://readr.tidyverse.org/reference/read_lines.html), [R control flow](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Control.html). |
 | `read_csv()`, `cols(.default = col_character())`, `col_types` | Import CSV values as text so ZIPs are preserved. [readr import options](https://readr.tidyverse.org/reference/read_delim.html). |
 | `str_squish()`, `str_trim()` | Clean extra whitespace in categories, addresses and ZIPs before filtering. [stringr whitespace functions](https://stringr.tidyverse.org/reference/str_trim.html). |
 | `str_extract()`, `str_detect()`, `str_count()`, `regex(ignore_case = TRUE)` | Find the state/ZIP text, require an explicit Seattle address and reject multiple ZIP candidates. [stringr patterns](https://stringr.tidyverse.org/articles/regular-expressions.html). |
@@ -310,13 +309,9 @@ of them were absent from the actual lessons.
 | `str_sub(state_zip, 4, 8)` | Take five ZIP characters after `WA `. [Substring positions](https://stringr.tidyverse.org/reference/str_sub.html). |
 | `as.Date()`, `format = "%m/%d/%Y"` | Read the source month/day/year as a calendar date; ignore the time for annual filtering. [R date conversion](https://stat.ethz.ch/R-manual/R-devel/library/base/html/as.Date.html). |
 | `c()`, `%in%`, `==`, `!=`, `>=`, `<=` | Store the ZIP list, check membership and compare category/date values. [R matching](https://stat.ethz.ch/R-manual/R-devel/library/base/html/match.html), [comparisons](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Comparison.html). |
-| `full_join(by = "zip")`, `case_when()`, `is.na()`, `TRUE` | Match summary rows by ZIP and turn unmatched counts into zero. [Joins](https://dplyr.tidyverse.org/reference/mutate-joins.html), [case_when](https://dplyr.tidyverse.org/reference/case_when.html). |
-| `n()`, `median()` | Count records or ZIPs in a group and find the middle request count. [dplyr counts](https://dplyr.tidyverse.org/reference/context.html), [R median](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/median.html). |
 | `reorder(zip, requests)` | Order both charts' ZIP categories by request count. Larger counts appear at the top of the horizontal axis categories. [R reorder](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/reorder.factor.html). |
-| `fill`, `color`, `alpha`, `labs(caption = ...)`, `theme_minimal()` | Set a single color, make overlapping points partly transparent and add labels with a simple theme. [ggplot2 reference](https://ggplot2.tidyverse.org/reference/). |
 | `library()`, `<-`, `%>%`, backticks, plot `+`, and `::` | Load packages, name results, pass data between steps, refer to spaced column names, combine plot layers and call a package function. [R assignment](https://stat.ethz.ch/R-manual/R-devel/library/base/html/assignOps.html), [pipe](https://magrittr.tidyverse.org/reference/pipe.html), [ggplot2](https://ggplot2.tidyverse.org/reference/). |
 | `knitr::kable()` | Display the one group summary as an HTML table. [knitr tables](https://bookdown.org/yihui/rmarkdown-cookbook/kable.html). |
-| YAML `title`, `format: html`, `embed-resources`, `toc`, `execute`, `echo`, `message` | Set the title and HTML format, embed assets, provide a contents menu, show code and suppress package messages. [Quarto HTML](https://quarto.org/docs/output-formats/html-basics.html), [R execution](https://quarto.org/docs/computations/r.html). |
 | R chunk fences and `#| label`, `fig-width`, `fig-height`, `fig-alt`, `fig-cap` | Run and name code chunks, size charts for readable ZIPs and add alternative text and captions. [Quarto R figures](https://quarto.org/docs/computations/r.html). |
 
 ## Group Work Description
