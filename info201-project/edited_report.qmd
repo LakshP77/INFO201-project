@@ -1,0 +1,325 @@
+---
+title: "Listed Emergency Shelter Programs and Encampment Requests in Seattle"
+subtitle: "Homeless Encampments and Park Benches in Seattle"
+author: "Gio Qiao, Laksh Patel, Chao Koh"
+format:
+  html:
+    embed-resources: true
+execute:
+  echo: true
+---
+
+## Introduction
+
+We compared listed emergency shelter program locations with encampment service requests
+across Seattle ZIP codes. We counted only overnight shelters, not including services like hygiene centers that do not offer overnight stays.
+A service request records a report about an encampment, so several requests can
+refer to the same place.
+
+Seattle's [Human Services Department](https://www.seattle.gov/human-services/reports-and-data/addressing-homelessness/encampments)
+describes outreach and shelter offers as part of its response to encampments.
+Comparing program listings and requests by location gives some context for that
+work, although these files cannot tell us whether a particular program served
+people at a reported encampment.
+
+Our question is: **How does the number of listed emergency shelter programs relate to the number
+of encampment service requests across Seattle ZIP codes?** We used requests from
+4/8/2024 until the date of this report (12/8/2026) and a shelter directory with an unknown snapshot date.
+
+## Data Description
+
+### Listed emergency shelter programs
+
+The [shelters CSV](data/homeless_shelters.csv) comes from the [King County Regional Homelessness Authority (KCRHA)](https://kcrha.org/find-services/regional-services-database/). The overall data provides a more comprehensive view of homeless support services, but for the purposes of this report, we are narrowing down the data to only take emergency shelters and permanent supportive housing into consideration. Services such as day shelters and rapid re-housing do not provide overnight housing on-site and thus their impact would not be fairly represented by comparison to a geographical map of unauthorized encampment reports. 
+### Encampment service requests
+
+The [request CSV](data/Unauthorized_Encampment_Reports_20261208.csv) contains
+326,083 records and 19 columns. The City of Seattle publishes
+[Unauthorized Encampment Reports](https://data.seattle.gov/City-Administration/Unauthorized-Encampment-Reports/k7ra-jqqe/data_preview);
+the [Data.gov listing](https://catalog.data.gov/dataset/unauthorized-encampment-reports)
+also describes it as selected service request information. A row includes a
+request number, creation date, status and location. The data notes whether a request was a duplicate (I.E. another request had already been made for the same encampment).
+
+## Data Preparation
+
+### Read the files
+
+We loaded the packages once and read ZIPs as text.
+
+```{r}
+library(readr)
+library(dplyr)
+library(stringr)
+library(ggplot2)
+
+first_line <- read_lines("data/homeless_shelters.csv", n_max = 1)
+shelters_raw <- read_csv("data/homeless_shelters.csv",
+  col_types = cols(.default = col_character()))
+requests_raw <- read_csv("data/Unauthorized_Encampment_Reports_20261208.csv",
+  col_types = cols(.default = col_character()))
+```
+
+### Keep the same ZIP area
+
+We kept the 28 ZIPs used in the earlier analysis. These are a fixed study area,
+not every postal address called Seattle. The geographic references and the full
+selection record are in the [analysis plan](analysis-plan.md).
+
+```{r}
+seattle_zips <- c(
+  "98101", "98102", "98103", "98104", "98105", "98106", "98107",
+  "98108", "98109", "98112", "98115", "98116", "98117", "98118",
+  "98119", "98121", "98122", "98125", "98126", "98133", "98134",
+  "98136", "98144", "98146", "98177", "98178", "98195", "98199"
+)
+```
+
+### Select emergency shelter listings
+
+We kept only `Emergency Shelter` entries with an explicit Seattle address and
+an agreeing `Seattle Metro` subregion. This excludes day centers and all other
+project types. We used one clear five-digit ZIP after the state name, accepting
+the first five digits of ZIP+4 when present. A city and ZIP are enough for this
+ZIP-level count even if the street is not listed.
+
+```{r}
+shelters <- shelters_raw %>%
+  select(`Program Name`, Agency, `Project Type`, Address, Subregion) %>%
+  mutate(
+    project_type = str_squish(`Project Type`),
+    address = str_squish(Address),
+    region = str_squish(Subregion),
+    state_zip = str_extract(address, regex("WA .*$", ignore_case = TRUE)),
+    zip = str_sub(state_zip, 4, 8)
+  ) %>%
+  filter(
+    project_type == "Emergency Shelter",
+    region == "Seattle Metro",
+    str_detect(address, regex("(^|, )Seattle, WA [0-9]{5}(-[0-9]{4})?$",
+      ignore_case = TRUE)),
+    str_count(state_zip, "[0-9]{5}") == 1,
+    zip %in% seattle_zips
+  )
+```
+
+The earlier name review found no confirmed duplicate program rows. The two
+`Shell` entries have different agencies and cities; only the Seattle entry passes
+these filters. We kept differently named listings at shared addresses, including
+William Booth and Otto's Place entries, because the file does not establish
+that they are the same program. We did not add their `Unit Number` values or
+treat them as bed capacity.
+
+### Select requests from 2025
+
+We used the calendar date in `Created Date` and kept January 1 through December
+31, 2025. We removed both explicit duplicate-status categories and rows without
+a usable five-digit ZIP in the same study area. Missing or unreadable dates do
+not pass the date filter. Time of day is not needed for this annual count.
+
+```{r}
+requests <- requests_raw %>%
+  select(`Service Request Number`, `Created Date`, Status, `ZIP Code`) %>%
+  mutate(
+    date = as.Date(`Created Date`, format = "%m/%d/%Y"),
+    status = str_squish(Status),
+    zip = str_trim(`ZIP Code`)
+  ) %>%
+  filter(
+    date >= as.Date("2025-01-01"),
+    date <= as.Date("2025-12-31"),
+    status != "Duplicate (Closed)",
+    status != "Closed as Duplicate",
+    str_detect(zip, "^[0-9]{5}$"),
+    zip %in% seattle_zips
+  )
+```
+
+### Count and join by ZIP
+
+We counted listings and requests separately in each ZIP. Joining individual
+request rows to individual program rows would repeat records. The ZIP-level
+join puts the two counts next to each other and keeps ZIPs found on either side.
+We replaced missing counts after the join with zero. A program zero means no
+matching listing in this filtered directory.
+
+```{r}
+program_counts <- shelters %>%
+  group_by(zip) %>%
+  summarize(programs = n())
+
+request_counts <- requests %>%
+  group_by(zip) %>%
+  summarize(requests = n())
+```
+
+We joined the summaries by ZIP to give each point in the scatterplot both a
+program count and a request count. Separate charts could show the two rankings,
+but would not create these paired observations. Matching by ZIP avoids relying
+on row order, and the full join keeps ZIPs that appear in only one summary.
+
+```{r}
+zip_counts <- full_join(program_counts, request_counts, by = "zip") %>%
+  mutate(
+    programs = case_when(is.na(programs) ~ 0, TRUE ~ programs),
+    requests = case_when(is.na(requests) ~ 0, TRUE ~ requests)
+  ) %>%
+  arrange(zip)
+```
+
+## Results
+
+The filtered data contain 50 listed emergency shelter programs and 76,027
+retained service requests across 28 ZIP codes. Both bar charts use the request
+count to order ZIPs, with the largest at the top.
+
+### Requests by ZIP code
+
+```{r}
+#| label: fig-requests
+#| fig-width: 8
+#| fig-height: 10
+#| fig-alt: "Horizontal bar chart of retained 2025 service requests in all 28 ZIPs, ordered by count. ZIP 98107 has the most requests, 10,074, followed by 98144 with 7,276 and 98102 with 6,493. The two smallest counts are 12 in 98146 and 98195."
+#| fig-cap: "Source: local Unauthorized_Encampment_Reports_20261208.csv, from Seattle Open Data. Retained requests cover January 1 to December 31, 2025."
+request_plot <- ggplot(zip_counts, aes(x = requests, y = reorder(zip, requests))) +
+  geom_col(fill = "steelblue") +
+  labs(title = "Encampment service requests by ZIP code",
+    x = "Retained 2025 service requests", y = "ZIP code",
+    caption = "Source: Seattle Open Data, Unauthorized Encampment Reports.\nRetained requests from January through December 2025.") +
+  theme_minimal()
+request_plot
+```
+
+ZIP 98107 had 10,074 retained requests, the highest count. ZIP 98144 had 7,276
+and 98102 had 6,493. The bars show that requests were concentrated in some ZIPs
+rather than spread evenly across the study area.
+
+### Listed programs by ZIP code
+
+```{r}
+#| label: fig-programs
+#| fig-width: 8
+#| fig-height: 10
+#| fig-alt: "Horizontal bar chart of listed emergency shelter programs for the same 28 ZIPs in request-count order. ZIP 98104 has the most listed programs, 11, followed by 98121 with six and 98101 with five. Fifteen ZIPs have zero listings, including 98107. All ZIP categories remain on the axis."
+#| fig-cap: "Source: local homeless_shelters.csv; original source and snapshot date unconfirmed. Zero means no matching listing in the filtered directory, not proof that no shelters exist."
+program_plot <- ggplot(zip_counts, aes(x = programs, y = reorder(zip, requests))) +
+  geom_col(fill = "steelblue") +
+  labs(title = "Listed emergency shelter programs by ZIP code",
+    x = "Listed emergency shelter programs", y = "ZIP code",
+    caption = "Source: homeless_shelters.csv; original source and date unconfirmed.\nZero means no matching listing in the filtered directory.") +
+  theme_minimal()
+program_plot
+```
+
+ZIP 98104 had 11 listed emergency shelter programs. ZIP 98121 had six and 98101
+had five. Fifteen ZIPs had zero matching listings. The highest-request ZIP,
+98107, was one of them. Using the same ZIP order shows that the program counts
+do not follow the request ranking.
+
+### Programs and requests together
+
+```{r}
+#| label: fig-relationship
+#| fig-width: 8
+#| fig-height: 6
+#| fig-alt: "Scatterplot with listed program count on the x-axis and retained 2025 requests on the y-axis, with all 28 ZIPs retained. The points have no clear steadily increasing pattern. ZIP 98107 has zero listings and 10,074 requests, while 98104 has 11 listings and 3,894 requests. Counts vary widely at zero and four programs. Two ZIPs overlap at zero programs and 12 requests."
+#| fig-cap: "Sources: local homeless_shelters.csv and Unauthorized_Encampment_Reports_20261208.csv. Requests are from 2025; the directory date is unknown. One point represents one ZIP, with some points overlapping."
+relationship_plot <- ggplot(zip_counts, aes(x = programs, y = requests)) +
+  geom_point(color = "steelblue", alpha = 0.7) +
+  labs(title = "Listed programs and retained requests by ZIP code",
+    x = "Listed emergency shelter programs", y = "Retained 2025 service requests",
+    caption = "Sources: local shelter directory and Seattle Open Data request CSV.\nRequests: 2025. Shelter directory date: unknown.") +
+  theme_minimal()
+relationship_plot
+```
+
+The scatterplot pairs the two counts for each ZIP. It does not show a clear
+steady increase in requests as listed programs increase. ZIP 98107 had zero
+listings and 10,074 requests, while 98104 had 11 listings and 3,894 requests.
+Among ZIPs with four listings, request counts ranged from 1,527 to 7,276.
+
+### ZIPs with and without listings
+
+We compared the median request count in the two groups. The median describes
+the middle ZIP's count and lets us compare groups without a few very large
+counts dominating the summary. Each ZIP has equal standing in this comparison;
+the summary is not weighted by population.
+
+```{r}
+group_comparison <- zip_counts %>%
+  mutate(group = case_when(
+    programs == 0 ~ "No listed programs",
+    programs > 0 ~ "At least one listed program"
+  )) %>%
+  group_by(group) %>%
+  summarize(zip_codes = n(), median_requests = median(requests))
+knitr::kable(group_comparison)
+```
+
+The 15 ZIPs with no listed programs had a median of 1,461 requests. The 13 ZIPs
+with at least one listing had a median of 2,956 requests. The second group had
+a higher middle count, although individual ZIPs varied substantially.
+
+## General Conclusions
+
+ZIPs with at least one listed program had a higher median request count than
+ZIPs with no listings. However, more listings did not consistently go with more
+requests across the full scatterplot. This comparison cannot show that shelters
+cause changes in encampments, as we would need a complete experiment to establish causation. It also does not connect particular programs to
+people at reported locations.
+
+The directory's snapshot date is unknown, so its
+listings may not describe programs still operating. Missing entries could
+underestimate listed programs, while overlapping program entries could
+overestimate distinct service options.
+
+Repeated requests can overestimate the number of unique encampments, while
+unreported encampments are absent from this file. ZIPs also differ in population
+and size. Their boundaries do not exactly match Seattle's city limits;
+[King County](https://kingcounty.gov/en/dept/dph/about-king-county/about-public-health/data-reports/population-health-data/community-health-indicators/definitions)
+specifically notes boundary overlap for 98133 and 98177. Raw counts therefore
+compare different areas and reporting conditions.
+
+## Project Summary
+
+| Item | Details |
+|---|---|
+| Group names | Gio Qiao, Laksh Patel, Chao Koh, as listed in the teammate draft; confirm spelling. |
+| Section | Not provided; group to complete. |
+| TA | Not provided; group to complete. |
+| Public CSV copies | [Shelter listings](https://raw.githubusercontent.com/LakshP77/INFO201-project/main/info201-project/data/homeless_shelters.csv) and [encampment service requests](https://raw.githubusercontent.com/LakshP77/INFO201-project/main/info201-project/data/Unauthorized_Encampment_Reports_20261208.csv). These are project copies; the original shelter source is still needed. |
+| Basic tools | `filter()` selects records; `mutate()` creates ZIP/date fields; `summarize()` counts records and computes group medians; `case_when()` fills joined counts and labels groups; `arrange()` orders the ZIP table. |
+| Intermediate tool | `full_join()` combines the separate ZIP summaries and keeps ZIPs without a matching listing. |
+
+## Coding Notes
+
+The supplied assignment lists our basic data verbs and joins as course tools.
+It also lists date conversion and meaningful string extraction as allowed novel
+tools. We used the linked documentation for those operations. Course examples
+have not been supplied, so the coverage of the remaining arguments, functions
+and syntax below still needs confirmation. We kept these additions to read the
+files correctly, extract ZIPs and make readable charts; we cannot yet say which
+of them were absent from the actual lessons.
+
+| Tool or syntax to confirm | What it does here and resource |
+|---|---|
+| `read_lines(n_max = 1)`, `if ... else`, `skip` | Check for the optional preamble and skip only that line. [readr](https://readr.tidyverse.org/reference/read_lines.html), [R control flow](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Control.html). |
+| `read_csv()`, `cols(.default = col_character())`, `col_types` | Import CSV values as text so ZIPs are preserved. [readr import options](https://readr.tidyverse.org/reference/read_delim.html). |
+| `str_squish()`, `str_trim()` | Clean extra whitespace in categories, addresses and ZIPs before filtering. [stringr whitespace functions](https://stringr.tidyverse.org/reference/str_trim.html). |
+| `str_extract()`, `str_detect()`, `str_count()`, `regex(ignore_case = TRUE)` | Find the state/ZIP text, require an explicit Seattle address and reject multiple ZIP candidates. [stringr patterns](https://stringr.tidyverse.org/articles/regular-expressions.html). |
+| `[0-9]`, `{5}`, `{4}`, `^`, `$`, `.*`, parentheses, `?`, and the alternation bar | Pattern syntax for digits, repetition, string boundaries, optional ZIP+4 and alternate address starts. These patterns prevent street numbers being used as ZIPs. [Regular expressions](https://stringr.tidyverse.org/articles/regular-expressions.html). |
+| `str_sub(state_zip, 4, 8)` | Take five ZIP characters after `WA `. [Substring positions](https://stringr.tidyverse.org/reference/str_sub.html). |
+| `as.Date()`, `format = "%m/%d/%Y"` | Read the source month/day/year as a calendar date; ignore the time for annual filtering. [R date conversion](https://stat.ethz.ch/R-manual/R-devel/library/base/html/as.Date.html). |
+| `c()`, `%in%`, `==`, `!=`, `>=`, `<=` | Store the ZIP list, check membership and compare category/date values. [R matching](https://stat.ethz.ch/R-manual/R-devel/library/base/html/match.html), [comparisons](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Comparison.html). |
+| `full_join(by = "zip")`, `case_when()`, `is.na()`, `TRUE` | Match summary rows by ZIP and turn unmatched counts into zero. [Joins](https://dplyr.tidyverse.org/reference/mutate-joins.html), [case_when](https://dplyr.tidyverse.org/reference/case_when.html). |
+| `n()`, `median()` | Count records or ZIPs in a group and find the middle request count. [dplyr counts](https://dplyr.tidyverse.org/reference/context.html), [R median](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/median.html). |
+| `reorder(zip, requests)` | Order both charts' ZIP categories by request count. Larger counts appear at the top of the horizontal axis categories. [R reorder](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/reorder.factor.html). |
+| `fill`, `color`, `alpha`, `labs(caption = ...)`, `theme_minimal()` | Set a single color, make overlapping points partly transparent and add labels with a simple theme. [ggplot2 reference](https://ggplot2.tidyverse.org/reference/). |
+| `library()`, `<-`, `%>%`, backticks, plot `+`, and `::` | Load packages, name results, pass data between steps, refer to spaced column names, combine plot layers and call a package function. [R assignment](https://stat.ethz.ch/R-manual/R-devel/library/base/html/assignOps.html), [pipe](https://magrittr.tidyverse.org/reference/pipe.html), [ggplot2](https://ggplot2.tidyverse.org/reference/). |
+| `knitr::kable()` | Display the one group summary as an HTML table. [knitr tables](https://bookdown.org/yihui/rmarkdown-cookbook/kable.html). |
+| YAML `title`, `format: html`, `embed-resources`, `toc`, `execute`, `echo`, `message` | Set the title and HTML format, embed assets, provide a contents menu, show code and suppress package messages. [Quarto HTML](https://quarto.org/docs/output-formats/html-basics.html), [R execution](https://quarto.org/docs/computations/r.html). |
+| R chunk fences and `#| label`, `fig-width`, `fig-height`, `fig-alt`, `fig-cap` | Run and name code chunks, size charts for readable ZIPs and add alternative text and captions. [Quarto R figures](https://quarto.org/docs/computations/r.html). |
+
+## Group Work Description
+
+Each teammate must write their own description using their actual contributions.
+Descriptions have not been supplied.
