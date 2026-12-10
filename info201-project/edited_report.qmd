@@ -262,15 +262,14 @@ a higher middle count, although individual ZIPs varied substantially.
 ## General Conclusions
 
 ZIPs with at least one listed program had a higher median request count than
-ZIPs with no listings. However, more listings did not consistently go with more
-requests across the full scatterplot. This comparison cannot show that shelters
-cause changes in encampments, as we would need a complete experiment to establish causation. It also does not connect particular programs to
+ZIPs with no listings. However, the full scatterplot did not indicate a consistent positive correlation between programs and encampments. It is possible that the programs in ZIPs with higher median request counts are a result of the higher volume of encampments and have made an impact that could be measured by comparing encampment reports before and after the programs were instated, but neither this theory nor the comparison preceding it can show that shelters
+cause changes in encampments without a more complete experiment to establish causation. It also does not connect particular programs to
 people at reported locations.
 
 The directory's snapshot date is unknown, so its
-listings may not describe programs still operating. Missing entries could
+listings could simultaneously not include all currently active programs and include inactive programs. Missing entries could
 underestimate listed programs, while overlapping program entries could
-overestimate distinct service options.
+overestimate distinct service options. As there is not a more comprehensive data set available, one would need to be established before any suggestions drawn from this project could be considered sound to ensure accuracy of the conclusion, had there been any firmer indicated relationships between the two data sets.
 
 Repeated requests can overestimate the number of unique encampments, while
 unreported encampments are absent from this file. ZIPs also differ in population
