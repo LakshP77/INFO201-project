@@ -283,9 +283,9 @@ compare different areas and reporting conditions.
 
 | Item | Details |
 |---|---|
-| Group names | Gio Qiao, Laksh Patel, Chao Koh, as listed in the teammate draft; confirm spelling. |
-| Section | Not provided; group to complete. |
-| TA | Not provided; group to complete. |
+| Group names | Gio Qiao, Laksh Patel, Chao Koh. |
+| Section | CF |
+| TA | Josh Perez |
 | Public CSV copies | [Shelter listings](https://raw.githubusercontent.com/LakshP77/INFO201-project/main/info201-project/data/homeless_shelters.csv) and [encampment service requests](https://raw.githubusercontent.com/LakshP77/INFO201-project/main/info201-project/data/Unauthorized_Encampment_Reports_20261208.csv). These are project copies; the original shelter source is still needed. |
 | Basic tools | `filter()` selects records; `mutate()` creates ZIP/date fields; `summarize()` counts records and computes group medians; `case_when()` fills joined counts and labels groups; `arrange()` orders the ZIP table. |
 | Intermediate tool | `full_join()` combines the separate ZIP summaries and keeps ZIPs without a matching listing. |
