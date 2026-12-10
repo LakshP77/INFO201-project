@@ -11,16 +11,16 @@ execute:
 
 ## Introduction
 
-We compared listed emergency shelter program locations with encampment service requests
-across Seattle ZIP codes. We counted only overnight shelters, not including services like hygiene centers that do not offer overnight stays.
-A service request records a report about an encampment, so several requests can
-refer to the same place.
+We compared locations of emergency shelter programs with encampment service requests
+across Seattle ZIP codes. To best examine a potential correlation between shelters and volume of encampments, we excluded data concerning programs and services that would not necessarily have a geographically visible relationship with encampments. This means we did not include the locations of any services and programs not offering on-site overnight shelter.
+A service request records one report about an encampment, so several requests can
+refer to the same place. Duplicate reports are labeled as such, and we filtered them out to avoid equating report volume with encampment volume and thus misrepresenting the actual number of encampments.
 
 Seattle's [Human Services Department](https://www.seattle.gov/human-services/reports-and-data/addressing-homelessness/encampments)
 describes outreach and shelter offers as part of its response to encampments.
 Comparing program listings and requests by location gives some context for that
 work, although these files cannot tell us whether a particular program served
-people at a reported encampment.
+people at a reported encampment. However, access to overnight emergency shelter is limited for many by proximity due to physical ability, transportation costs, ?, so it would be reasonable to infer that a shelter as defined for the purposes of this comparison would likely serve those living in encampments within a certain distance.
 
 Our question is: **How does the number of listed emergency shelter programs relate to the number
 of encampment service requests across Seattle ZIP codes?** We used requests from
@@ -262,14 +262,14 @@ a higher middle count, although individual ZIPs varied substantially.
 ## General Conclusions
 
 ZIPs with at least one listed program had a higher median request count than
-ZIPs with no listings. However, the full scatterplot did not indicate a consistent positive correlation between programs and encampments. It is possible that the programs in ZIPs with higher median request counts are a result of the higher volume of encampments and have made an impact that could be measured by comparing encampment reports before and after the programs were instated, but neither this theory nor the comparison preceding it can show that shelters
+ZIPs with no listings. However, the full scatterplot did not indicate a consistent positive correlation between programs and encampments. It is possible that the programs in ZIPs with higher median request counts are a result of the higher volume of encampments and have made an impact that could be measured by comparing encampment reports before and after the programs were instated, but neither this theory nor the evidence preceding it can prove that shelters
 cause changes in encampments without a more complete experiment to establish causation. It also does not connect particular programs to
 people at reported locations.
 
 The directory's snapshot date is unknown, so its
 listings could simultaneously not include all currently active programs and include inactive programs. Missing entries could
 underestimate listed programs, while overlapping program entries could
-overestimate distinct service options. As there is not a more comprehensive data set available, one would need to be established before any suggestions drawn from this project could be considered sound to ensure accuracy of the conclusion, had there been any firmer indicated relationships between the two data sets.
+overestimate distinct service options. As there is not a more comprehensive data set available, one may need to be established to ensure accuracy before any conclusions drawn from this project could be considered sound, had there been any strongly indicated relationships between the two data sets.
 
 Repeated requests can overestimate the number of unique encampments, while
 unreported encampments are absent from this file. ZIPs also differ in population
