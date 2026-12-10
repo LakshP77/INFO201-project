@@ -285,21 +285,12 @@ compare different areas and reporting conditions.
 | Group names | Gio Qiao, Laksh Patel, Chao Koh. |
 | Section | CF |
 | TA | Josh Perez |
-| Public CSV copies | [Shelter listings](https://raw.githubusercontent.com/LakshP77/INFO201-project/main/info201-project/data/homeless_shelters.csv) and [encampment service requests](https://raw.githubusercontent.com/LakshP77/INFO201-project/main/info201-project/data/Unauthorized_Encampment_Reports_20261208.csv). These are project copies; the original shelter source is still needed. |
+| Public CSV copies | [Shelter listings](https://kcrha.org/find-services/regional-services-database/) and [encampment service requests](https://data.seattle.gov/City-Administration/Unauthorized-Encampment-Reports/k7ra-jqqe/about_data). |
 | Basic tools | `filter()` selects records; `mutate()` creates ZIP/date fields; `summarize()` counts records and computes group medians; `case_when()` fills joined counts and labels groups; `arrange()` orders the ZIP table. |
 | Intermediate tool | `full_join()` combines the separate ZIP summaries and keeps ZIPs without a matching listing. |
 
 ## Coding Notes
 
-The supplied assignment lists our basic data verbs and joins as course tools.
-It also lists date conversion and meaningful string extraction as allowed novel
-tools. We used the linked documentation for those operations. Course examples
-have not been supplied, so the coverage of the remaining arguments, functions
-and syntax below still needs confirmation. We kept these additions to read the
-files correctly, extract ZIPs and make readable charts; we cannot yet say which
-of them were absent from the actual lessons.
-
-| Tool or syntax to confirm | What it does here and resource |
 |---|---|
 | `read_csv()`, `cols(.default = col_character())`, `col_types` | Import CSV values as text so ZIPs are preserved. [readr import options](https://readr.tidyverse.org/reference/read_delim.html). |
 | `str_squish()`, `str_trim()` | Clean extra whitespace in categories, addresses and ZIPs before filtering. [stringr whitespace functions](https://stringr.tidyverse.org/reference/str_trim.html). |
@@ -315,5 +306,4 @@ of them were absent from the actual lessons.
 
 ## Group Work Description
 
-Each teammate must write their own description using their actual contributions.
-Descriptions have not been supplied.
+I found, downloaded, and cleaned up the data. Laksh handled the coding sections of the report. Chao and I worked on writing-heavy sections of the report.
